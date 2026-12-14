@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Cinter — Compression Cooling Technology (WZV)">
+  <!-- Cool Sky-Cobalt Blue micro-rounded negative-space field (#0088FF) -->
+  <rect x="12" y="12" width="216" height="216" rx="14" fill="#0088FF" />
+  <!-- Layer 1 (Wide Top Slab — Silicon): flat jet-black sheared chevron -->
+  <polygon points="34,42 120,96 206,42 190,78 120,122 34,68" fill="#06080D" />
+  <!-- Layer 2 (Medium Middle Slab — Runtime): flat jet-black sheared chevron -->
+  <polygon points="58,98 120,137 176,102 162,134 120,160 58,121" fill="#06080D" />
+  <!-- Layer 3 (Compressed Focal Apex — Agents): flat jet-black apex triangle -->
+  <polygon points="88,158 120,178 148,160 120,206" fill="#06080D" />
+</svg>

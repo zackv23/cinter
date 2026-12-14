@@ -1,0 +1,19 @@
+name: QueenBee
+options:
+  bundleIdPrefix: com.wzv.cinter
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  QueenBee:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/QueenBeeCore
+      - path: Sources/QueenBeeApp
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wzv.cinter.queenbee
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+cinter.db
+cinter.db-wal
+cinter.db-shm
+ios-queen-bee/build/
+ios-queen-bee/.build/
+.env
+.env.*
+!.env.example

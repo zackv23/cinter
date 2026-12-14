@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CINTER (WZV) — Top 100 AI &amp; Top 100 Devices Compression Cooling Platform</title>
+<style>
+  :root {
+    --bg: #070A10;
+    --panel: #0D131F;
+    --panel-2: #111A2B;
+    --panel-3: #152136;
+    --border: #1C2B45;
+    --blue: #0088FF;
+    --blue-bright: #33AAFF;
+    --blue-dim: rgba(0, 136, 255, 0.14);
+    --ice: #F4F8FF;
+    --muted: #8FA6C9;
+    --ok: #2EE6A6;
+    --ok-dim: rgba(46, 230, 166, 0.12);
+    --cyan: #38BDF8;
+    --plain: #94A3B8;
+    --err: #FF5C7A;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 18% 0%, #0D1B30 0%, var(--bg) 52%);
+    color: var(--ice);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+  a { color: var(--blue-bright); text-decoration: none; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 10, 16, 0.94);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img.svg-logo { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); }
+  .brand img.jpg-logo { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--blue); object-fit: cover; cursor: pointer; }
+  .brand-title { font-weight: 800; letter-spacing: 0.15em; font-size: 15px; color: var(--ice); }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; }
+  .pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+  }
+  .pill.on { border-color: rgba(46, 230, 166, 0.45); color: var(--ok); background: var(--ok-dim); }
+  .pill.blue { border-color: rgba(0, 136, 255, 0.55); color: var(--blue-bright); background: var(--blue-dim); }
+
+  main { max-width: 1540px; margin: 0 auto; padding: 16px 22px 48px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Persistent 4-Toggle Control Bar */
+  .toggle-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toggle-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .toggle-card.active { border-color: var(--blue); background: var(--blue-dim); }
+  .toggle-card input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+  .toggle-card small { display: block; color: var(--muted); font-size: 10px; }
+  .preset-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* Primary Navigation Bar */
+  .nav-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .nav-tab {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .nav-tab:hover { border-color: var(--blue); color: var(--ice); }
+  .nav-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #04101F;
+  }
+  .tab-panel { display: none; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+
+  button {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--ice);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button:hover { border-color: var(--blue); }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #04101F; font-weight: 700; }
+  button.primary:hover { background: var(--blue-bright); }
+  button.ok-btn { background: rgba(46, 230, 166, 0.14); border-color: rgba(46, 230, 166, 0.5); color: var(--ok); }
+  button.plain-btn { border-color: #475569; color: #CBD5E1; }
+  button.ghost { background: transparent; color: var(--muted); }
+  button.sm { font-size: 11px; padding: 5px 9px; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
+  .grid-even { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 1080px) { .grid-2, .grid-even { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card-title { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue-bright); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: linear-gradient(180deg, rgba(0, 136, 255, 0.10), rgba(13, 19, 31, 0.92));
+    border: 1px solid rgba(0, 136, 255, 0.34);
+    border-radius: 11px;
+    padding: 11px 12px;
+  }
+  .kpi .l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue-bright); }
+  .kpi .v { font-family: var(--mono); font-size: 20px; font-weight: 800; color: var(--ice); margin-top: 4px; }
+  .kpi .s { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    background: #060911;
+    color: var(--ice);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-family: var(--mono);
+    font-size: 12px;
+    outline: none;
+  }
+  input[type="text"], input[type="password"], textarea, select.full { width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+  textarea { min-height: 84px; resize: vertical; }
+
+  /* Category Filter Chips */
+  .cat-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.active { background: var(--blue-dim); border-color: var(--blue); color: var(--blue-bright); }
+
+  /* Top 100 AI Directory Grid */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 10px;
+  }
+  .ai-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .ai-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .ai-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .ai-rank { font-family: var(--mono); font-size: 10px; color: var(--blue-bright); font-weight: 700; }
+  .ai-name { font-size: 14px; font-weight: 700; color: var(--ice); }
+  .ai-vendor { font-size: 11px; color: var(--muted); }
+  .ai-desc { font-size: 11.5px; color: #C2D4EE; line-height: 1.42; flex: 1; }
+  .ai-meta { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); flex-wrap: wrap; }
+  .ai-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid rgba(28, 43, 69, 0.7); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+  .badge.cinter { background: var(--blue-dim); color: var(--blue-bright); border: 1px solid rgba(0,136,255,0.45); }
+  .badge.plain { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid #475569; }
+  .badge.hit, .badge.live { background: var(--ok-dim); color: var(--ok); border: 1px solid rgba(46,230,166,0.45); }
+  .badge.local { background: rgba(56,189,248,0.12); color: var(--cyan); border: 1px solid rgba(56,189,248,0.45); }
+
+  .terminal-out, pre.code-box {
+    background: #04070D;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    min-height: 160px;
+    max-height: 340px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  pre.code-box { min-height: 76px; max-height: 220px; }
+
+  .telemetry-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
+  .metric-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .metric-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .metric-val { font-family: var(--mono); font-size: 14px; font-weight: 700; margin-top: 3px; color: var(--ice); }
+  .metric-val.cool { color: var(--blue-bright); }
+  .metric-val.ok { color: var(--ok); }
+
+  .runner-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .runner-tabs button.selected { background: var(--blue); color: #04101F; border-color: var(--blue); }
+  .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .quick-btns button { font-family: var(--mono); font-size: 11px; padding: 5px 9px; }
+
+  .arena-picks { display: flex; gap: 6px; flex-wrap: wrap; max-height: 115px; overflow: auto; padding: 4px 0; }
+  .arena-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .arena-chip.selected { border-color: var(--ok); background: var(--ok-dim); color: var(--ok); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-family: var(--mono); }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  td.num, th.num { text-align: right; }
+
+  dialog {
+    background: #0A101B;
+    border: 1px solid var(--blue);
+    border-radius: 14px;
+    padding: 18px;
+    color: var(--ice);
+    width: min(680px, 94vw);
+    max-height: 90vh;
+    overflow: auto;
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .field label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Global Auto-Detect Device & OS Selector Bar */
+  .device-bar {
+    background: linear-gradient(90deg, rgba(0, 136, 255, 0.10), rgba(13, 19, 31, 0.96));
+    border: 1px solid rgba(0, 136, 255, 0.40);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .device-bar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .device-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+  .device-specs-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #C2D4EE;
+    padding-top: 6px;
+    border-top: 1px solid rgba(28, 43, 69, 0.7);
+  }
+  .device-specs-ribbon span strong { color: var(--blue-bright); }
+
+  /* Top 5 OS Cards */
+  .os-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .os-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .os-card:hover, .os-card.active { border-color: var(--blue); background: var(--blue-dim); }
+  .os-card .os-name { font-size: 13px; font-weight: 800; color: var(--ice); }
+  .os-card .os-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .os-card .os-policy { font-size: 11px; color: #C2D4EE; line-height: 1.35; }
+
+  .override-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Responsive Optimization: Desktop Wide -> Laptop -> Tablet -> Phone */
+  @media (min-width: 1441px) {
+    main { max-width: 1660px; }
+  }
+  @media (max-width: 1024px) {
+    .os-grid { grid-template-columns: repeat(3, 1fr); }
+    .override-grid { grid-template-columns: repeat(2, 1fr); }
+    main { padding: 12px 14px 40px; }
+  }
+  @media (max-width: 640px) {
+    header { padding: 10px 12px; gap: 8px; }
+    main { padding: 10px 10px calc(28px + env(safe-area-inset-bottom)); gap: 10px; }
+    .brand-title { font-size: 14px; }
+    .brand-sub { font-size: 10px; }
+    .nav-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    .nav-tab { flex: 0 0 auto; min-height: 40px; padding: 8px 12px; font-size: 11.5px; }
+    button, select, input[type="text"], input[type="number"] { min-height: 38px; }
+    .os-grid { grid-template-columns: repeat(2, 1fr); }
+    .override-grid { grid-template-columns: 1fr; }
+    .ai-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .chip { flex: 0 0 auto; }
+  }
+
+  /* Explicit UI Layout Overrides (triggered by Active Device Profile) */
+  body[data-ui-layout="mobile"] main { max-width: 540px; padding: 10px; }
+  body[data-ui-layout="mobile"] .grid-2,
+  body[data-ui-layout="mobile"] .grid-even,
+  body[data-ui-layout="mobile"] .ai-grid,
+  body[data-ui-layout="mobile"] .override-grid { grid-template-columns: 1fr !important; }
+  body[data-ui-layout="mobile"] .kpi-grid,
+  body[data-ui-layout="mobile"] .os-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  body[data-ui-layout="tablet"] main { max-width: 1024px; }
+  body[data-ui-layout="tablet"] .grid-2,
+  body[data-ui-layout="tablet"] .grid-even { grid-template-columns: 1fr !important; }
+  body[data-ui-layout="tablet"] .os-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  body[data-ui-layout="tablet"] .override-grid { grid-template-columns: repeat(2, 1fr) !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="svg-logo" src="/assets/cinter_logo.svg" alt="Cinter WZV Vector Mark" />
+    <img class="jpg-logo" src="/assets/cinter_logo.jpg" alt="Cinter WZV Brand Mark" title="Click to view full Cinter brand mark" onclick="document.getElementById('logoModal').showModal()" />
+    <div>
+      <div class="brand-title">CINTER <span style="color:var(--blue)">· WZV</span></div>
+      <div class="brand-sub">Compression Cooling Technology — Top 100 AI Universal Platform</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span id="pillTop100" class="pill blue">Top 100 AI: 100 loaded</span>
+    <span id="pillProxy" class="pill on">Proxy: /v1/chat &amp; /v1/messages</span>
+    <span id="pillAgy" class="pill">agy: checking...</span>
+    <span id="pillClaude" class="pill">claude: checking...</span>
+    <span id="pillCache" class="pill blue">Tier-0 Cache: 0</span>
+    <span id="pillMode" class="pill blue">MODE: CINTER_FULL</span>
+  </div>
+</header>
+
+<main>
+  <!-- GLOBAL 4-TOGGLE PLAIN/PURE VS CINTER CONTROL BAR -->
+  <section class="toggle-bar">
+    <div class="toggle-group">
+      <label class="toggle-card active" id="lbl_tier0_cache">
+        <input type="checkbox" id="t_tier0_cache" checked />
+        <div><strong>Tier-0 Cache</strong><small>0-token &lt;1ms repeat hit</small></div>
+      </label>
+      <label class="toggle-card active" id="lbl_context_compaction">
+        <input type="checkbox" id="t_context_compaction" checked />
+        <div><strong>Context Compaction</strong><small>Strips chat/log rot</small></div>
+      </label>
+      <label class="toggle-card active" id="lbl_tool_dedup">
+        <input type="checkbox" id="t_tool_dedup" checked />
+        <div><strong>Tool-Call Dedup</strong><small>Coalesces reads + loop break</small></div>
+      </label>
+      <label class="toggle-card active" id="lbl_ecore_cool">
+        <input type="checkbox" id="t_ecore_cool" checked />
+        <div><strong>E-Core Cool</strong><small>nice -n 10 low-watt run</small></div>
+      </label>
+    </div>
+    <div class="preset-actions">
+      <button class="plain-btn" onclick="setPreset(false)">PLAIN / PURE (ALL OFF)</button>
+      <button class="primary" onclick="setPreset(true)">CINTER COOL (ALL ON)</button>
+      <button class="ghost" onclick="clearCache()">Clear Tier-0 Cache</button>
+    </div>
+  </section>
+
+  <!-- AUTO-DETECT DEVICE & TOP 5 OS SELECTOR BAR (WITH MANUAL OVERRIDE) -->
+  <section class="device-bar" aria-label="Device and OS Auto-Detection Selector">
+    <div class="device-bar-top">
+      <div class="device-controls">
+        <span id="devModeBadge" class="badge hit">AUTO-DETECTED</span>
+        <select id="globalDeviceSelect" style="min-width:250px; flex:1; max-width:440px;" onchange="onGlobalDeviceDropdownChange()" title="Auto-detected device — select any of the Top 100 Phones, Tablets, Laptops, or Desktops to override"></select>
+        <select id="globalOsSelect" style="min-width:150px;" onchange="onGlobalOsDropdownChange()" title="Top 5 Operating Systems">
+          <option value="macos">OS: macOS</option>
+          <option value="windows">OS: Windows</option>
+          <option value="ios">OS: iOS / iPadOS</option>
+          <option value="android">OS: Android</option>
+          <option value="linux">OS: Linux</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="btnAutoDetect" class="sm ok-btn" onclick="runClientAutoDetect(true)">📡 Auto-Detect</button>
+        <button class="sm" onclick="switchTab('devices')">⚙ Manual Override &amp; Specs DB</button>
+      </div>
+    </div>
+    <div id="deviceSpecsRibbon" class="device-specs-ribbon">
+      <span>Detecting hardware &amp; OS profile...</span>
+    </div>
+  </section>
+
+  <!-- FULL APPLICATION NAVIGATION -->
+  <nav class="nav-bar">
+    <button class="nav-tab active" data-tab="hub" onclick="switchTab('hub')">🌐 Top 100 AI Hub</button>
+    <button class="nav-tab" data-tab="devices" onclick="switchTab('devices')">📱 Top 100 Devices &amp; 5 OS</button>
+    <button class="nav-tab" data-tab="arena" onclick="switchTab('arena')">⚡ AI Playground &amp; Arena</button>
+    <button class="nav-tab" data-tab="proxy" onclick="switchTab('proxy')">🔌 Cooling Proxy &amp; Pipelines</button>
+    <button class="nav-tab" data-tab="terminal" onclick="switchTab('terminal')">💻 Local Terminal (agy / claude)</button>
+    <button class="nav-tab" data-tab="bench" onclick="switchTab('bench')">📊 A/B Benchmarks &amp; Fleet ROI</button>
+  </nav>
+
+  <!-- =================================================================== -->
+  <!-- TAB 1: TOP 100 AI HUB                                               -->
+  <!-- =================================================================== -->
+  <section id="tab-hub" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="l">Top AI Registry</div><div class="v" id="hubTotal">100</div><div class="s">8 AI ecosystem categories</div></div>
+      <div class="kpi"><div class="l">Proxy-Ready AIs</div><div class="v" id="hubProxyReady">—</div><div class="s">Drop-in /v1 cooling</div></div>
+      <div class="kpi"><div class="l">Live CLI / API Ready</div><div class="v" id="hubConnected">—</div><div class="s">Detected keys &amp; binaries</div></div>
+      <div class="kpi"><div class="l">Fleet Dispatches</div><div class="v" id="hubDispatches">0</div><div class="s" id="hubTokensSavedSub">0% avg token saved</div></div>
+      <div class="kpi"><div class="l">Verified USD Saved</div><div class="v" id="hubUsdSaved">$0.00</div><div class="s">Across cooled dispatches</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Top 100 AI Integrations Directory — One-Click Cooling, Keys &amp; Drop-In Config</div>
+        <div class="row">
+          <button id="btnProbeLocal" class="ok-btn" onclick="probeLocalRuntimes()">📡 Probe Local AI Runtimes</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <input type="text" id="hubSearch" style="flex:1; min-width:220px;" placeholder="Search all 100 AIs by name, vendor, model, rank, or protocol (e.g. openai, claude, cursor, ollama, deepseek, langchain)..." oninput="renderIntegrationsGrid()" />
+        <select id="hubProtocol" onchange="renderIntegrationsGrid()">
+          <option value="all">All Protocols</option>
+          <option value="openai_compat">OpenAI-Compatible API</option>
+          <option value="anthropic_messages">Anthropic Messages API</option>
+          <option value="google_gemini">Google Gemini API</option>
+          <option value="local_http">Local HTTP Runtime</option>
+          <option value="local_cli">Local CLI Agent</option>
+          <option value="mcp_proxy">IDE / Framework Proxy</option>
+          <option value="rest_custom">REST / Custom API</option>
+        </select>
+        <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="hubProxyOnly" onchange="renderIntegrationsGrid()" /> Proxy-Ready Only
+        </label>
+      </div>
+
+      <div id="hubCategoryChips" class="cat-chips"></div>
+      <div id="probeBanner" style="display:none; font-family:var(--mono); font-size:11px; padding:9px 12px; border-radius:9px; border:1px solid rgba(46,230,166,0.4); background:rgba(46,230,166,0.08); color:var(--ok);"></div>
+
+      <div id="hubCountNote" style="font-family:var(--mono); font-size:11px; color:var(--muted);">Showing 100 of 100 AI integrations</div>
+      <div id="aiDirectoryGrid" class="ai-grid"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 2: TOP 100 DEVICES (PHONES/TABLETS/LAPTOPS/DESKTOPS) & TOP 5 OS -->
+  <!-- =================================================================== -->
+  <section id="tab-devices" class="tab-panel">
+    <!-- TOP 5 OPERATING SYSTEMS CARDS -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Top 5 Operating Systems — Hardware-Aware Cooling Schedulers (SQLite `operating_systems`)</div>
+        <button class="sm" onclick="setDevOsFilter('all')">Show All 5 OS</button>
+      </div>
+      <div id="top5OsGrid" class="os-grid"></div>
+    </div>
+
+    <!-- MANUAL OVERRIDE & DETAILED HARDWARE CONFIGURATION -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Detailed Hardware &amp; Cooling Manual Override (`device_active_config`)</div>
+        <div class="row">
+          <button class="sm ok-btn" onclick="runClientAutoDetect(true)">📡 Reset to Auto-Detect</button>
+          <button class="sm primary" onclick="saveDetailedManualOverride()">💾 Save Manual Override Profile</button>
+        </div>
+      </div>
+
+      <div class="override-grid">
+        <div class="field">
+          <label>Selection Mode</label>
+          <select id="ovMode" class="full">
+            <option value="auto">Auto-Detect (Recommended)</option>
+            <option value="manual">Manual Override (Custom Config)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Base Device (Top 100 DB)</label>
+          <select id="ovDeviceId" class="full"></select>
+        </div>
+        <div class="field">
+          <label>Operating System (Top 5 OS)</label>
+          <select id="ovOsId" class="full">
+            <option value="macos">macOS</option>
+            <option value="windows">Windows</option>
+            <option value="ios">iOS / iPadOS</option>
+            <option value="android">Android</option>
+            <option value="linux">Linux</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>UI Layout Density</label>
+          <select id="ovUiLayout" class="full">
+            <option value="auto">Auto (Responsive Viewport)</option>
+            <option value="mobile">Phone / Mobile Layout</option>
+            <option value="tablet">Tablet Layout</option>
+            <option value="desktop">Laptop / Desktop Wide</option>
+          </select>
+        </div>
+        <div class="field"><label>Make Override</label><input type="text" id="ovMake" placeholder="Auto from DB..." /></div>
+        <div class="field"><label>Model Override</label><input type="text" id="ovModel" placeholder="Auto from DB..." /></div>
+        <div class="field"><label>Chip / SoC Override</label><input type="text" id="ovChip" placeholder="Auto from DB..." /></div>
+        <div class="field"><label>CPU Spec Override</label><input type="text" id="ovCpu" placeholder="Auto from DB..." /></div>
+        <div class="field"><label>GPU Spec Override</label><input type="text" id="ovGpu" placeholder="Auto from DB..." /></div>
+        <div class="field"><label>RAM Override (GB)</label><input type="number" id="ovRam" min="2" max="2048" placeholder="e.g. 64" /></div>
+        <div class="field"><label>Storage Override (GB)</label><input type="number" id="ovStorage" min="32" max="65536" placeholder="e.g. 2048" /></div>
+        <div class="field">
+          <label>Thermal / Power Mode</label>
+          <select id="ovPowerMode" class="full">
+            <option value="battery_saver">Battery Saver (Max Cool)</option>
+            <option value="balanced">Balanced (Default)</option>
+            <option value="performance">Performance (Workstation)</option>
+          </select>
+        </div>
+        <div class="field"><label>Max Context Tokens</label><input type="number" id="ovMaxCtx" min="2048" max="1000000" value="64000" /></div>
+        <div class="field"><label>Max Parallel Arena AIs</label><input type="number" id="ovMaxArena" min="1" max="8" value="4" /></div>
+        <div class="field"><label>Tier-0 Cache Cap (MB)</label><input type="number" id="ovCacheCap" min="32" max="16384" value="512" /></div>
+        <div class="field" style="justify-content:flex-end;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; text-transform:none; color:var(--ice); font-size:12px;">
+            <input type="checkbox" id="ovAutoToggles" checked /> Auto-apply recommended cooling toggles
+          </label>
+        </div>
+      </div>
+      <div id="ovStatusNote" style="font-family:var(--mono); font-size:11px; color:var(--ok);"></div>
+    </div>
+
+    <!-- TOP 100 DEVICES SQL DATABASE QUERY EXPLORER -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Top 100 Devices SQL Hardware Explorer (`devices JOIN operating_systems JOIN hardware_chips`)</div>
+        <div id="devSqlCount" style="font-family:var(--mono); font-size:11px; color:var(--blue-bright);">100 / 100 matched</div>
+      </div>
+
+      <div id="devTypeChips" class="cat-chips">
+        <button class="chip active" onclick="setDevTypeFilter('all')">All Devices (100)</button>
+        <button class="chip" onclick="setDevTypeFilter('phone')">Phones (30)</button>
+        <button class="chip" onclick="setDevTypeFilter('tablet')">Tablets (20)</button>
+        <button class="chip" onclick="setDevTypeFilter('laptop')">Laptops (30)</button>
+        <button class="chip" onclick="setDevTypeFilter('desktop')">Desktops (20)</button>
+      </div>
+
+      <div class="row">
+        <input type="text" id="devSearch" style="flex:1; min-width:200px;" placeholder="SQL search make, model, chip, CPU, GPU, OS (e.g. M4 Max, RTX 5090, Snapdragon, Pixel, ThinkPad)..." oninput="runDeviceSqlQuery()" />
+        <select id="devOsFilter" onchange="runDeviceSqlQuery()">
+          <option value="all">All 5 OS</option>
+          <option value="macos">macOS</option>
+          <option value="windows">Windows</option>
+          <option value="ios">iOS / iPadOS</option>
+          <option value="android">Android</option>
+          <option value="linux">Linux</option>
+        </select>
+        <select id="devMakeFilter" onchange="runDeviceSqlQuery()"><option value="all">All Makes</option></select>
+        <select id="devMinRam" onchange="runDeviceSqlQuery()">
+          <option value="">Any RAM</option>
+          <option value="8">RAM ≥ 8 GB</option>
+          <option value="12">RAM ≥ 12 GB</option>
+          <option value="16">RAM ≥ 16 GB</option>
+          <option value="32">RAM ≥ 32 GB</option>
+          <option value="64">RAM ≥ 64 GB</option>
+          <option value="128">RAM ≥ 128 GB</option>
+        </select>
+        <select id="devMinStorage" onchange="runDeviceSqlQuery()">
+          <option value="">Any Storage</option>
+          <option value="256">Storage ≥ 256 GB</option>
+          <option value="512">Storage ≥ 512 GB</option>
+          <option value="1024">Storage ≥ 1 TB</option>
+          <option value="2048">Storage ≥ 2 TB</option>
+        </select>
+        <select id="devSortBy" onchange="runDeviceSqlQuery()">
+          <option value="rank:asc">Sort: Rank</option>
+          <option value="ram_gb:desc">Sort: RAM (High→Low)</option>
+          <option value="storage_gb:desc">Sort: Storage (High→Low)</option>
+          <option value="max_local_model_b:desc">Sort: Local LLM Size</option>
+          <option value="npu_tops:desc">Sort: NPU TOPS</option>
+          <option value="thermal_envelope_w:asc">Sort: Lowest Watts</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" style="max-height:420px; overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Type</th><th>Make &amp; Model</th><th>OS</th><th>Chip</th><th>CPU</th><th>GPU</th>
+              <th class="num">RAM</th><th class="num">Storage</th><th class="num">Local LLM</th><th class="num">Watts</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="devicesSqlBody"><tr><td colspan="12" style="color:var(--muted)">Loading Top 100 Devices SQLite DB...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SQL HARDWARE ANALYTICS -->
+    <div class="grid-even">
+      <div class="card">
+        <div class="card-title">SQL GROUP BY Form Factor &amp; Silicon Vendor</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Device Type</th><th class="num">Count</th><th class="num">Avg RAM</th><th class="num">Avg Storage</th><th class="num">Avg Watts</th><th class="num">Peak LLM</th></tr></thead>
+            <tbody id="analyticsByTypeBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Chip Vendor</th><th class="num">Devices</th><th class="num">Avg NPU TOPS</th><th class="num">Avg RAM</th></tr></thead>
+            <tbody id="analyticsByVendorBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">SQL Top 10 Local-AI Capable Devices (By Max Local Params &amp; RAM)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Device</th><th>OS</th><th>Chip</th><th class="num">RAM</th><th class="num">Local AI</th><th class="num">Watts</th></tr></thead>
+            <tbody id="analyticsTopLocalBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 2: UNIVERSAL AI PLAYGROUND & MULTI-AI ARENA                     -->
+  <!-- =================================================================== -->
+  <section id="tab-arena" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Universal Top-100 AI Dispatch &amp; Compression Inspector</div>
+          <label style="font-size:11px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="pgPreferLive" /> Use Live Upstream API / CLI (when configured)
+          </label>
+        </div>
+
+        <div class="row">
+          <select id="pgProviderSelect" class="full" style="flex:1;"></select>
+          <input type="text" id="pgModelOverride" style="width:220px;" placeholder="Optional model override..." />
+        </div>
+
+        <textarea id="pgPrompt" placeholder="Enter any prompt, bloated log trace, or agent session to cool and dispatch...">========================================
+INFO: Deploying microservice shard-04 to us-east-1
+WARN: Retrying connection pool check (attempt 1)
+WARN: Retrying connection pool check (attempt 1)
+WARN: Retrying connection pool check (attempt 1)
+WARN: Retrying connection pool check (attempt 1)
+DEBUG: Loaded schema v3.2 from /etc/cinter/config.yaml
+DEBUG: Loaded schema v3.2 from /etc/cinter/config.yaml
+----------------------------------------
+Summarize the root cause of the latency spike and propose a 3-step remediation plan.</textarea>
+
+        <div class="quick-btns">
+          <button onclick="loadPgPreset('logrot')">Log-Rot Incident</button>
+          <button onclick="loadPgPreset('code')">Code + Duplicate Logs (Code-Safe Test)</button>
+          <button onclick="loadPgPreset('rag')">Enterprise RAG Chunks</button>
+          <button onclick="loadPgPreset('clean')">Clean Short Prompt</button>
+        </div>
+
+        <div class="row">
+          <button id="btnPgDispatch" class="primary" onclick="runSingleDispatch()">▶ Dispatch to Selected AI</button>
+          <button id="btnPgArena" class="ok-btn" onclick="runArenaCompare()">⚔ Fan-Out to Multi-AI Arena</button>
+        </div>
+
+        <div class="telemetry-strip">
+          <div class="metric-box"><div class="metric-label">Provider / Mode</div><div class="metric-val cool" id="pgMProv">—</div></div>
+          <div class="metric-box"><div class="metric-label">Tokens</div><div class="metric-val" id="pgMTok">—</div></div>
+          <div class="metric-box"><div class="metric-label">USD Saved</div><div class="metric-val ok" id="pgMUsd">—</div></div>
+          <div class="metric-box"><div class="metric-label">Latency</div><div class="metric-val" id="pgMWall">—</div></div>
+          <div class="metric-box"><div class="metric-label">Tier-0 Cache</div><div class="metric-val" id="pgMCache">—</div></div>
+        </div>
+
+        <div class="terminal-out" id="pgOutput">Select any of the Top 100 AIs above and click "Dispatch" (run twice to verify instant &lt;1ms Tier-0 cache hit!), or run a Multi-AI Arena fan-out.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Multi-AI Arena — Parallel Comparison (Up to 8 AIs)</div>
+          <div class="row">
+            <button class="sm" onclick="setArenaBundle(['openai','anthropic','google-gemini','deepseek'])">Top 4 Frontier</button>
+            <button class="sm" onclick="setArenaBundle(['claude-code','antigravity-agy','cursor','windsurf'])">Coding Agents</button>
+            <button class="sm" onclick="setArenaBundle(['openrouter','groq','together-ai','fireworks-ai'])">Fast Routers</button>
+            <button class="sm" onclick="setArenaBundle(['ollama','lm-studio','mlx-lm','vllm'])">Local Edge</button>
+          </div>
+        </div>
+
+        <div style="font-size:11px; color:var(--muted);">Selected Arena Models (click to add/remove, max 8):</div>
+        <div id="arenaSelectedChips" class="arena-picks"></div>
+
+        <div class="row">
+          <select id="arenaAddSelect" style="flex:1;"></select>
+          <button onclick="addSelectedToArena()">+ Add to Arena</button>
+        </div>
+
+        <div id="arenaSummary" style="font-family:var(--mono); font-size:11.5px; color:var(--blue-bright);">Run Arena Fan-Out to compare Plain vs. Cinter token savings, latency, and USD cost across multiple AIs simultaneously.</div>
+
+        <div style="overflow:auto; max-height:360px;">
+          <table>
+            <thead><tr><th>AI Provider</th><th>Model</th><th class="num">Tokens</th><th class="num">Saved</th><th class="num">$/1M</th><th class="num">Wall</th><th>Exec</th></tr></thead>
+            <tbody id="arenaResultsBody"><tr><td colspan="7" style="color:var(--muted)">No Arena comparison run yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 3: UNIVERSAL COOLING PROXY & MULTI-AI PIPELINES                 -->
+  <!-- =================================================================== -->
+  <section id="tab-proxy" class="tab-panel">
+    <div class="grid-even">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Universal Drop-In Cooling Proxy (OpenAI &amp; Anthropic Spec)</div>
+          <button id="btnProxyTest" class="primary" onclick="runProxySelfTest()">⚡ Live Proxy Self-Test (Cold + Warm)</button>
+        </div>
+        <div style="font-size:12px; color:#C2D4EE; line-height:1.5;">
+          Point <strong>Cursor, Windsurf, Cline, Roo Code, Claude Code, Codex CLI, LangChain, CrewAI, AutoGen, LlamaIndex, n8n, or Dify</strong> at Cinter's local proxy endpoints below to get automatic Context Compaction, Tool-Call Dedup, and Tier-0 SQLite Memoization across all 100 AIs:
+        </div>
+        <pre class="code-box" id="proxyEndpointsBox"># OpenAI-Compatible Endpoint (Works with 80+ SDKs, IDEs &amp; Frameworks)
+export OPENAI_BASE_URL="http://127.0.0.1:8100/v1"
+# Route to any Top-100 AI via model prefix (e.g. "deepseek/deepseek-reasoner", "groq/llama-3.3-70b-versatile")
+# or header: X-Cinter-Provider: &lt;provider_id&gt;
+
+# Anthropic-Compatible Endpoint (Works with Claude Code &amp; Anthropic SDK)
+export ANTHROPIC_BASE_URL="http://127.0.0.1:8100"
+
+# Inspect all 100 Cinter-cooled models:
+curl http://127.0.0.1:8100/v1/models</pre>
+        <div class="terminal-out" id="proxyTestOut" style="min-height:130px;">Click "Live Proxy Self-Test" to send real HTTP requests through POST /v1/chat/completions and verify cold compaction + sub-millisecond Tier-0 warm cache hit.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Multi-AI Compression Pipelines (Chained Agent Workflows)</div>
+          <button class="sm" onclick="document.getElementById('newPipeModal').showModal()">+ New Pipeline</button>
+        </div>
+        <div class="row">
+          <select id="pipeSelect" class="full" style="flex:1;" onchange="renderPipelinePreview()"></select>
+          <button id="btnRunPipe" class="primary" onclick="executePipeline()">▶ Run Pipeline</button>
+        </div>
+        <div id="pipeStepsPreview" style="font-family:var(--mono); font-size:11px; color:var(--muted);"></div>
+        <textarea id="pipePrompt" style="min-height:68px;" placeholder="Enter task input to cascade across the pipeline...">Design a fault-tolerant multi-region AI routing layer with automatic token compression and zero-downtime cache failover.</textarea>
+        <div class="terminal-out" id="pipeOut" style="min-height:150px;">Select a pipeline above and click "Run Pipeline" to watch Cinter cool multi-agent handoffs at every hop.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Real-Time Top 100 AI Dispatch &amp; Proxy Telemetry Log</div>
+        <button class="sm" onclick="fetchAiHistory()">↻ Refresh Log</button>
+      </div>
+      <div style="overflow:auto; max-height:270px;">
+        <table>
+          <thead><tr><th>Provider</th><th>Channel</th><th>Mode</th><th>Exec</th><th class="num">Tokens</th><th class="num">Saved %</th><th class="num">USD Saved</th><th class="num">Wall</th><th>Prompt</th></tr></thead>
+          <tbody id="aiHistoryBody"><tr><td colspan="9" style="color:var(--muted)">No AI dispatches recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 4: LOCAL TERMINAL (`claude`, `agy`, `shell`, + AI CLIs)         -->
+  <!-- =================================================================== -->
+  <section id="tab-terminal" class="tab-panel">
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Local Terminal — Call agy, claude, shell &amp; Local AI CLIs Inside Cinter</div>
+        <div class="runner-tabs" id="runnerTabsBar">
+          <button id="tab_claude" class="selected" onclick="selectRunner('claude')">claude</button>
+          <button id="tab_agy" onclick="selectRunner('agy')">agy</button>
+          <button id="tab_shell" onclick="selectRunner('shell')">shell</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <input type="text" id="cwdInput" value="/Users/zack/developer/cinter" placeholder="Working directory..." />
+      </div>
+
+      <textarea id="cmdInput" placeholder="Enter a prompt for claude / agy, a CLI flag like --version, or a shell command...">--version</textarea>
+
+      <div class="quick-btns">
+        <button onclick="loadPreset('claude', '--version')">claude --version</button>
+        <button onclick="loadPreset('agy', '--version')">agy --version</button>
+        <button onclick="loadPreset('agy', 'models')">agy models</button>
+        <button onclick="loadPreset('shell', 'printf &quot;INFO: boot\\nINFO: boot\\nINFO: boot\\nWARN: retry\\nWARN: retry\\nOK: cinter_cool_verified\\n&quot; | tail -n 1')">Context-Rot Shell Test</button>
+        <button onclick="loadPreset('claude', 'In one concise sentence, define compression cooling for AI infrastructure.')">Prompt claude</button>
+        <button onclick="loadPreset('agy', 'In one concise sentence, define compression cooling for AI infrastructure.')">Prompt agy</button>
+      </div>
+
+      <div class="row">
+        <button id="btnExec" class="primary" onclick="runTerminal()">▶ Run in Terminal</button>
+        <button id="btnLiveAB" onclick="runLiveAB()">⚡ Live Local A/B (Plain vs. Cold vs. Warm)</button>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="metric-box"><div class="metric-label">Mode</div><div class="metric-val cool" id="mMode">—</div></div>
+        <div class="metric-box"><div class="metric-label">Tokens</div><div class="metric-val" id="mTokens">—</div></div>
+        <div class="metric-box"><div class="metric-label">Wall Latency</div><div class="metric-val ok" id="mWall">—</div></div>
+        <div class="metric-box"><div class="metric-label">CPU Time</div><div class="metric-val" id="mCpu">—</div></div>
+        <div class="metric-box"><div class="metric-label">Tier-0 Cache</div><div class="metric-val" id="mCache">—</div></div>
+      </div>
+
+      <div class="terminal-out" id="termOut">Ready. Toggle Plain/Pure vs. Cinter switches above and call local `claude`, `agy`, `shell`, or any installed AI CLI directly.</div>
+
+      <div>
+        <div class="card-title" style="font-size:11px; margin-bottom:6px;">Recent Local Runs</div>
+        <div style="overflow:auto; max-height:220px;">
+          <table>
+            <thead><tr><th>Runner</th><th>Mode</th><th>Command</th><th class="num">Tokens</th><th class="num">Wall</th><th>Hit</th></tr></thead>
+            <tbody id="termHistoryBody"><tr><td colspan="6" style="color:var(--muted)">No runs yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 5: PAIRED A/B BENCHMARKS & TOP 100 FLEET ROI                    -->
+  <!-- =================================================================== -->
+  <section id="tab-bench" class="tab-panel">
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Paired A/B Benchmark Suite — VC &amp; Talent Baseline</div>
+        <div class="row">
+          <button id="btnBench" class="primary" onclick="runBenchmark()">▶ Run A/B Benchmark</button>
+          <button id="btnAblation" onclick="runAblation()">🔬 6-Mode Ablation</button>
+          <a href="/verify" target="_blank"><button type="button">🎛️ $5/mo Toggle Verifier</button></a>
+          <a href="/brochure" target="_blank"><button type="button">📄 1-Page Brochure</button></a>
+          <a href="/brochure.pdf" target="_blank"><button type="button">⬇ Brochure PDF</button></a>
+          <a href="/api/benchmarks/report.md" target="_blank"><button type="button">⬇ VC Report (.md)</button></a>
+          <a href="/api/benchmarks/report.json" target="_blank"><button type="button">⬇ JSON</button></a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="l">Tokens Saved</div><div class="v" id="kTokens">—</div><div class="s" id="kTokensSub">Plain vs Cinter</div></div>
+        <div class="kpi"><div class="l">Tools Cut</div><div class="v" id="kTools">—</div><div class="s" id="kToolsSub">Dedup + Loop Break</div></div>
+        <div class="kpi"><div class="l">Speedup</div><div class="v" id="kSpeed">—</div><div class="s" id="kSpeedSub">End-to-end latency</div></div>
+        <div class="kpi"><div class="l">Energy Cooled</div><div class="v" id="kEnergy">—</div><div class="s" id="kEnergySub">mJ reduction</div></div>
+        <div class="kpi"><div class="l">100-Dev ROI</div><div class="v" id="kUsd">—</div><div class="s">Annualized USD</div></div>
+      </div>
+
+      <div class="grid-even">
+        <div>
+          <div class="card-title" style="font-size:11px; margin-bottom:6px;">Canonical Workload Breakdown (Plain / Pure vs. Active Toggles)</div>
+          <table>
+            <thead><tr><th>Workload</th><th class="num">Plain</th><th class="num">Cinter</th><th class="num">Reduction</th><th class="num">Latency</th></tr></thead>
+            <tbody id="workloadBody"><tr><td colspan="5" style="color:var(--muted)">Click "Run A/B Benchmark" to generate baseline metrics.</td></tr></tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="card-title" style="font-size:11px; margin-bottom:6px;">Auditable Benchmark History (Toggle Attribution Log)</div>
+          <div style="overflow:auto; max-height:220px;">
+            <table>
+              <thead><tr><th>ID</th><th>Toggles</th><th class="num">Tokens -%</th><th class="num">Tools -%</th><th class="num">Speedup</th><th class="num">Energy -%</th></tr></thead>
+              <tbody id="benchHistoryBody"><tr><td colspan="6" style="color:var(--muted)">No benchmark runs yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP 100 FLEET ROI CALCULATOR -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Top 100 AI Fleet ROI Calculator (Real Provider Token Rates)</div>
+        <button class="primary" onclick="calculateFleetRoi()">⚡ Calculate Fleet ROI</button>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1; min-width:140px;">
+          <label>Engineers / Seats</label>
+          <input type="number" id="roiEng" value="100" min="1" max="100000" />
+        </div>
+        <div class="field" style="flex:1; min-width:140px;">
+          <label>Prompts / Dev / Day</label>
+          <input type="number" id="roiPpd" value="120" min="1" max="5000" />
+        </div>
+        <div class="field" style="flex:1; min-width:140px;">
+          <label>Avg Input Tokens / Prompt</label>
+          <input type="number" id="roiTpp" value="6500" min="50" max="500000" />
+        </div>
+      </div>
+      <div id="roiHeadline" class="telemetry-strip"></div>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>AI Provider</th><th class="num">Rate ($/1M)</th><th class="num">Plain Annual</th><th class="num">Cinter Annual</th><th class="num">Annual Savings</th></tr></thead>
+          <tbody id="roiTableBody"><tr><td colspan="5" style="color:var(--muted)">Click "Calculate Fleet ROI" to estimate annual savings across your AI stack.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- LOGO MODAL -->
+<dialog id="logoModal">
+  <div class="modal-head">
+    <strong>CINTER · WZV — Compression Cooling Brand Mark</strong>
+    <button onclick="document.getElementById('logoModal').close()">Close</button>
+  </div>
+  <img src="/assets/cinter_logo.jpg" style="width:100%; border-radius:10px;" alt="Cinter WZV Cool-Blue Brand Mark" />
+</dialog>
+
+<!-- CONFIGURE PROVIDER MODAL -->
+<dialog id="configModal">
+  <div class="modal-head">
+    <strong id="cfgModalTitle">Configure AI Integration</strong>
+    <button onclick="document.getElementById('configModal').close()">Close</button>
+  </div>
+  <input type="hidden" id="cfgProviderId" />
+  <div class="field">
+    <label id="cfgKeyLabel">API Key (Stored Locally in SQLite, Always Masked in API)</label>
+    <input type="password" id="cfgApiKey" placeholder="Paste API key (leave blank to keep existing)..." />
+    <small id="cfgKeyStatus" style="color:var(--muted); font-family:var(--mono); font-size:11px;"></small>
+  </div>
+  <div class="field">
+    <label>Base URL Override</label>
+    <input type="text" id="cfgBaseUrl" placeholder="Default endpoint URL..." />
+  </div>
+  <div class="field">
+    <label>Default Model Override</label>
+    <input type="text" id="cfgModelOverride" placeholder="Default flagship model..." />
+  </div>
+  <div class="row" style="justify-content:space-between; margin-top:12px;">
+    <label style="font-size:12px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+      <input type="checkbox" id="cfgEnabled" checked /> Enabled in Fleet
+    </label>
+    <div class="row">
+      <button class="ghost" onclick="saveProviderConfigModal(true)">Clear Saved Key</button>
+      <button class="primary" onclick="saveProviderConfigModal(false)">Save Configuration</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- DROP-IN SETUP SNIPPETS MODAL -->
+<dialog id="setupModal">
+  <div class="modal-head">
+    <strong id="setupModalTitle">Drop-In Cinter Integration Setup</strong>
+    <button onclick="document.getElementById('setupModal').close()">Close</button>
+  </div>
+  <div class="field">
+    <div class="row" style="justify-content:space-between;"><label>Shell / CLI Export</label><button class="sm" onclick="copyText('snipShell')">Copy</button></div>
+    <pre class="code-box" id="snipShell"></pre>
+  </div>
+  <div class="field">
+    <div class="row" style="justify-content:space-between;"><label>Python SDK / httpx</label><button class="sm" onclick="copyText('snipPython')">Copy</button></div>
+    <pre class="code-box" id="snipPython"></pre>
+  </div>
+  <div class="field">
+    <div class="row" style="justify-content:space-between;"><label>cURL Test</label><button class="sm" onclick="copyText('snipCurl')">Copy</button></div>
+    <pre class="code-box" id="snipCurl"></pre>
+  </div>
+  <div class="field">
+    <div class="row" style="justify-content:space-between;"><label>IDE / Agent JSON Config (Cursor / Cline / Continue)</label><button class="sm" onclick="copyText('snipIde')">Copy</button></div>
+    <pre class="code-box" id="snipIde"></pre>
+  </div>
+</dialog>
+
+<!-- NEW PIPELINE MODAL -->
+<dialog id="newPipeModal">
+  <div class="modal-head">
+    <strong>Create Custom Multi-AI Compression Pipeline</strong>
+    <button onclick="document.getElementById('newPipeModal').close()">Close</button>
+  </div>
+  <div class="field"><label>Pipeline Name</label><input type="text" id="npName" placeholder="e.g. Research -> Build -> Audit" /></div>
+  <div class="field"><label>Description</label><input type="text" id="npDesc" placeholder="Brief summary of workflow..." /></div>
+  <div class="field"><label>Hop 1 AI Provider</label><select id="npHop1" class="full"></select></div>
+  <div class="field"><label>Hop 2 AI Provider</label><select id="npHop2" class="full"></select></div>
+  <div class="field"><label>Hop 3 AI Provider</label><select id="npHop3" class="full"></select></div>
+  <div class="row" style="justify-content:flex-end; margin-top:10px;">
+    <button class="primary" onclick="createCustomPipeline()">Save Pipeline</button>
+  </div>
+</dialog>
+
+<script>
+let currentRunner = 'claude';
+let allIntegrations = [];
+let allCategories = [];
+let selectedCategory = 'All';
+let arenaProviders = ['openai', 'anthropic', 'google-gemini', 'deepseek'];
+let pipelinesCache = [];
+let allDevicesCatalog = [];
+let devTypeFilter = 'all';
+let activeDeviceProfile = null;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function getToggles() {
+  return {
+    tier0_cache: document.getElementById('t_tier0_cache').checked,
+    context_compaction: document.getElementById('t_context_compaction').checked,
+    tool_dedup: document.getElementById('t_tool_dedup').checked,
+    ecore_cool: document.getElementById('t_ecore_cool').checked,
+  };
+}
+
+function syncToggleUI() {
+  const t = getToggles();
+  for (const k of Object.keys(t)) {
+    document.getElementById('lbl_' + k).classList.toggle('active', t[k]);
+  }
+  const allOn = Object.values(t).every(Boolean);
+  const allOff = Object.values(t).every(v => !v);
+  const mode = allOff ? 'PLAIN_PURE' : (allOn ? 'CINTER_FULL' : 'CINTER_CUSTOM');
+  const pill = document.getElementById('pillMode');
+  pill.textContent = 'MODE: ' + mode;
+  pill.className = 'pill ' + (allOff ? '' : 'blue');
+}
+
+function setPreset(on) {
+  for (const id of ['t_tier0_cache', 't_context_compaction', 't_tool_dedup', 't_ecore_cool']) {
+    document.getElementById(id).checked = on;
+  }
+  syncToggleUI();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+}
+
+async function copyText(elId) {
+  const txt = document.getElementById(elId).textContent;
+  try { await navigator.clipboard.writeText(txt); } catch (_) {}
+}
+
+// =====================================================================
+// HEALTH & SYSTEM TELEMETRY
+// =====================================================================
+async function fetchHealth() {
+  const res = await fetch('/api/health');
+  const data = await res.json();
+  const agy = data.runners.agy;
+  const claude = data.runners.claude;
+  const pAgy = document.getElementById('pillAgy');
+  pAgy.textContent = agy.available ? `agy: ${agy.version}` : 'agy: missing';
+  pAgy.className = 'pill ' + (agy.available ? 'on' : '');
+  const pCl = document.getElementById('pillClaude');
+  pCl.textContent = claude.available ? `claude: ${claude.version}` : 'claude: missing';
+  pCl.className = 'pill ' + (claude.available ? 'on' : '');
+  document.getElementById('pillCache').textContent = `Tier-0 Cache: ${data.cache.entries} (${data.cache.total_hits} hits)`;
+  document.getElementById('pillTop100').textContent = `Top 100 AI: ${data.top_100.total} integrated`;
+
+  const ds = data.top_100.dispatch_stats || {};
+  document.getElementById('hubDispatches').textContent = (ds.total_dispatches || 0).toLocaleString();
+  document.getElementById('hubTokensSavedSub').textContent = `-${ds.overall_tokens_saved_pct || 0}% avg token saved`;
+  document.getElementById('hubUsdSaved').textContent = `$${Number(ds.total_usd_saved || 0).toFixed(4)}`;
+
+  // Add any detected extra local AI CLIs to terminal runner tabs
+  const bar = document.getElementById('runnerTabsBar');
+  const extras = ['ollama', 'codex', 'gemini', 'aider', 'goose'];
+  for (const name of extras) {
+    if (data.runners[name] && data.runners[name].available && !document.getElementById('tab_' + name)) {
+      const btn = document.createElement('button');
+      btn.id = 'tab_' + name;
+      btn.textContent = name;
+      btn.onclick = () => selectRunner(name);
+      bar.appendChild(btn);
+    }
+  }
+}
+
+// =====================================================================
+// TAB 1: TOP 100 AI HUB
+// =====================================================================
+async function fetchIntegrations() {
+  const res = await fetch('/api/integrations');
+  const data = await res.json();
+  allIntegrations = data.integrations || [];
+  allCategories = data.categories || [];
+  document.getElementById('hubTotal').textContent = data.total_registry;
+  const proxyCount = allIntegrations.filter(i => i.supports_proxy).length;
+  const connectedCount = allIntegrations.filter(i => i.status === 'LIVE_CLI' || i.status === 'API_READY').length;
+  document.getElementById('hubProxyReady').textContent = proxyCount;
+  document.getElementById('hubConnected').textContent = connectedCount;
+
+  // Render category chips
+  const chips = document.getElementById('hubCategoryChips');
+  const counts = data.category_counts || {};
+  chips.innerHTML = [
+    `<button class="chip ${selectedCategory === 'All' ? 'active' : ''}" onclick="setCategory('All')">All (${data.total_registry})</button>`,
+    ...allCategories.map(c => `<button class="chip ${selectedCategory === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)} (${counts[c] || 0})</button>`),
+  ].join('');
+
+  populateProviderSelects();
+  renderIntegrationsGrid();
+  renderArenaChips();
+}
+
+function setCategory(cat) {
+  selectedCategory = cat;
+  document.querySelectorAll('#hubCategoryChips .chip').forEach(el => {
+    el.classList.toggle('active', el.textContent.startsWith(cat + ' ('));
+  });
+  renderIntegrationsGrid();
+}
+
+function statusBadgeClass(status) {
+  if (status === 'LIVE_CLI' || status === 'API_READY') return 'live';
+  if (status === 'LOCAL_RUNTIME') return 'local';
+  if (status === 'PROXY_READY') return 'cinter';
+  return 'plain';
+}
+
+function renderIntegrationsGrid() {
+  const q = (document.getElementById('hubSearch').value || '').trim().toLowerCase();
+  const proto = document.getElementById('hubProtocol').value;
+  const proxyOnly = document.getElementById('hubProxyOnly').checked;
+
+  const filtered = allIntegrations.filter(it => {
+    if (selectedCategory !== 'All' && it.category !== selectedCategory) return false;
+    if (proto !== 'all' && it.protocol !== proto) return false;
+    if (proxyOnly && !it.supports_proxy) return false;
+    if (q) {
+      const hay = `${it.rank} ${it.id} ${it.name} ${it.vendor} ${it.category} ${it.default_model} ${it.description} ${it.protocol}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('hubCountNote').textContent = `Showing ${filtered.length} of ${allIntegrations.length} Top AI Integrations`;
+  const grid = document.getElementById('aiDirectoryGrid');
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="color:var(--muted); font-family:var(--mono); font-size:12px;">No matching AI integrations. Clear filters to view all 100.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(it => `
+    <article class="ai-card">
+      <div class="ai-card-top">
+        <div>
+          <div class="ai-rank">#${String(it.rank).padStart(3, '0')} · ${escapeHtml(it.category)}</div>
+          <div class="ai-name">${escapeHtml(it.name)}</div>
+          <div class="ai-vendor">${escapeHtml(it.vendor)} · <code>${escapeHtml(it.effective_model)}</code></div>
+        </div>
+        <span class="badge ${statusBadgeClass(it.status)}">${escapeHtml(it.status)}</span>
+      </div>
+      <div class="ai-desc">${escapeHtml(it.description)}</div>
+      <div class="ai-meta">
+        <span>proto:${escapeHtml(it.protocol)}</span>
+        <span>$${Number(it.input_cost_per_1m).toFixed(2)}/1M in</span>
+        <span>${it.has_api_key ? '🔑 ' + escapeHtml(it.api_key_masked) : (it.cli_installed ? '⚡ CLI detected' : it.env_var)}</span>
+      </div>
+      <div class="ai-actions">
+        <button class="sm primary" onclick="jumpToDispatch('${it.id}')">⚡ Dispatch</button>
+        <button class="sm" onclick="openConfigModal('${it.id}')">⚙ Configure</button>
+        <button class="sm" onclick="openSetupModal('${it.id}')">&lt;/&gt; Setup</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+async function probeLocalRuntimes() {
+  const btn = document.getElementById('btnProbeLocal');
+  btn.disabled = true;
+  const banner = document.getElementById('probeBanner');
+  banner.style.display = 'block';
+  banner.textContent = 'Probing 10 local AI HTTP runtimes (Ollama, LM Studio, llama.cpp, vLLM, MLX, Jan, LocalAI, GPT4All, Exo, SGLang)...';
+  try {
+    const res = await fetch('/api/integrations/probe');
+    const data = await res.json();
+    const online = data.runtimes.filter(r => r.reachable);
+    if (online.length) {
+      banner.textContent = `ONLINE LOCAL RUNTIMES (${online.length}/${data.probed}): ` + online.map(r => `${r.name} (${r.url}, ${r.latency_ms}ms, ${r.models_count} models)`).join(' · ');
+    } else {
+      banner.textContent = `Probed ${data.probed} local runtime ports in parallel — none currently listening. Start Ollama (:11434), LM Studio (:1234), or MLX (:8080) and probe again.`;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function jumpToDispatch(providerId) {
+  document.getElementById('pgProviderSelect').value = providerId;
+  switchTab('arena');
+}
+
+function openConfigModal(providerId) {
+  const it = allIntegrations.find(x => x.id === providerId);
+  if (!it) return;
+  document.getElementById('cfgModalTitle').textContent = `Configure #${it.rank} ${it.name} (${it.id})`;
+  document.getElementById('cfgProviderId').value = it.id;
+  document.getElementById('cfgKeyLabel').textContent = `API Key (${it.env_var}) — stored locally, always masked`;
+  document.getElementById('cfgApiKey').value = '';
+  document.getElementById('cfgKeyStatus').textContent = it.has_api_key
+    ? `Active key (${it.key_source}): ${it.api_key_masked}`
+    : `No key configured yet. Set ${it.env_var} or paste above.`;
+  document.getElementById('cfgBaseUrl').value = it.effective_base_url || it.base_url;
+  document.getElementById('cfgModelOverride').value = it.effective_model || it.default_model;
+  document.getElementById('cfgEnabled').checked = it.enabled;
+  document.getElementById('configModal').showModal();
+}
+
+async function saveProviderConfigModal(clearKey) {
+  const pid = document.getElementById('cfgProviderId').value;
+  const payload = {
+    enabled: document.getElementById('cfgEnabled').checked,
+    api_key: document.getElementById('cfgApiKey').value,
+    base_url: document.getElementById('cfgBaseUrl').value,
+    model_override: document.getElementById('cfgModelOverride').value,
+    clear_api_key: clearKey,
+  };
+  const res = await fetch(`/api/integrations/${encodeURIComponent(pid)}/config`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (res.ok) {
+    document.getElementById('configModal').close();
+    await Promise.all([fetchIntegrations(), fetchHealth()]);
+  }
+}
+
+async function openSetupModal(providerId) {
+  const res = await fetch(`/api/integrations/${encodeURIComponent(providerId)}/config`);
+  const d = await res.json();
+  document.getElementById('setupModalTitle').textContent = `Drop-In Cinter Cooling Setup — ${d.provider_name}`;
+  document.getElementById('snipShell').textContent = d.shell;
+  document.getElementById('snipPython').textContent = d.python;
+  document.getElementById('snipCurl').textContent = d.curl;
+  document.getElementById('snipIde').textContent = d.ide_json;
+  document.getElementById('setupModal').showModal();
+}
+
+function populateProviderSelects() {
+  const opts = allIntegrations.map(it => `<option value="${it.id}">#${String(it.rank).padStart(3,'0')} ${escapeHtml(it.name)} (${escapeHtml(it.effective_model)} · $${Number(it.input_cost_per_1m).toFixed(2)}/1M)</option>`).join('');
+  for (const id of ['pgProviderSelect', 'arenaAddSelect', 'npHop1', 'npHop2', 'npHop3']) {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = opts;
+    if (prev) el.value = prev;
+  }
+  if (document.getElementById('npHop1').options.length > 2) {
+    document.getElementById('npHop1').value = 'perplexity';
+    document.getElementById('npHop2').value = 'anthropic';
+    document.getElementById('npHop3').value = 'deepseek';
+  }
+}
+
+// =====================================================================
+// TAB 2: UNIVERSAL PLAYGROUND & MULTI-AI ARENA
+// =====================================================================
+function loadPgPreset(kind) {
+  const el = document.getElementById('pgPrompt');
+  if (kind === 'logrot') {
+    el.value = [
+      '========================================',
+      'INFO: Worker pod-07 started on 10.0.4.19',
+      'WARN: Retrying Redis pool handshake (attempt 1)',
+      'WARN: Retrying Redis pool handshake (attempt 1)',
+      'WARN: Retrying Redis pool handshake (attempt 1)',
+      'WARN: Retrying Redis pool handshake (attempt 1)',
+      'WARN: Retrying Redis pool handshake (attempt 1)',
+      'DEBUG: Config schema v4.1 loaded from /etc/app/prod.yaml',
+      'DEBUG: Config schema v4.1 loaded from /etc/app/prod.yaml',
+      '----------------------------------------',
+      'Diagnose the Redis connection pool exhaustion and give the exact fix.',
+    ].join('\n');
+  } else if (kind === 'code') {
+    el.value = [
+      'WARN: Duplicate CI warning line repeated in build logs',
+      'WARN: Duplicate CI warning line repeated in build logs',
+      'WARN: Duplicate CI warning line repeated in build logs',
+      'WARN: Duplicate CI warning line repeated in build logs',
+      '```python',
+      'def retry_fetch(url):',
+      '    if not url:',
+      '        return None',
+      '    return None',
+      '```',
+      'Refactor retry_fetch with exponential backoff while keeping return structure intact.',
+    ].join('\n');
+  } else if (kind === 'rag') {
+    el.value = [
+      '--- Retrieved Chunk 1 ---',
+      'Cinter uses SQLite WAL Tier-0 memoization for 0-token sub-millisecond repeat hits.',
+      '--- Retrieved Chunk 2 (duplicate) ---',
+      'Cinter uses SQLite WAL Tier-0 memoization for 0-token sub-millisecond repeat hits.',
+      '--- Retrieved Chunk 3 (duplicate) ---',
+      'Cinter uses SQLite WAL Tier-0 memoization for 0-token sub-millisecond repeat hits.',
+      'Explain how Tier-0 caching pairs with deterministic context compaction.',
+    ].join('\n');
+  } else {
+    el.value = 'In two concise sentences, explain how Compression Cooling cuts AI inference cost and silicon heat.';
+  }
+}
+
+async function runSingleDispatch() {
+  const btn = document.getElementById('btnPgDispatch');
+  btn.disabled = true;
+  const pid = document.getElementById('pgProviderSelect').value || 'openai';
+  document.getElementById('pgOutput').textContent = `Dispatching to ${pid} via Cinter...`;
+  try {
+    const res = await fetch('/api/ai/dispatch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provider_id: pid,
+        model: document.getElementById('pgModelOverride').value || null,
+        prompt: document.getElementById('pgPrompt').value,
+        toggles: getToggles(),
+        prefer_live: document.getElementById('pgPreferLive').checked,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      document.getElementById('pgOutput').textContent = 'ERROR: ' + (d.error || res.statusText);
+      return;
+    }
+    document.getElementById('pgMProv').textContent = `${d.provider_name} · ${d.mode}`;
+    document.getElementById('pgMTok').textContent = `${d.tokens_raw} → ${d.tokens_effective} (-${d.tokens_saved_pct}%)`;
+    document.getElementById('pgMUsd').textContent = `$${Number(d.usd_saved).toFixed(6)}`;
+    document.getElementById('pgMWall').textContent = `${d.wall_ms} ms`;
+    document.getElementById('pgMCache').textContent = d.cache_hit ? 'HIT (0 tok)' : d.execution_mode;
+    document.getElementById('pgOutput').textContent = d.response_text;
+    await Promise.all([fetchHealth(), fetchAiHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function setArenaBundle(ids) {
+  arenaProviders = [...ids];
+  renderArenaChips();
+}
+
+function renderArenaChips() {
+  const box = document.getElementById('arenaSelectedChips');
+  box.innerHTML = arenaProviders.map(pid => {
+    const it = allIntegrations.find(x => x.id === pid);
+    const label = it ? `#${it.rank} ${it.name}` : pid;
+    return `<button class="arena-chip selected" onclick="removeFromArena('${pid}')" title="Click to remove">${escapeHtml(label)} ✕</button>`;
+  }).join('');
+}
+
+function addSelectedToArena() {
+  const pid = document.getElementById('arenaAddSelect').value;
+  if (!pid || arenaProviders.includes(pid) || arenaProviders.length >= 8) return;
+  arenaProviders.push(pid);
+  renderArenaChips();
+}
+
+function removeFromArena(pid) {
+  if (arenaProviders.length <= 1) return;
+  arenaProviders = arenaProviders.filter(x => x !== pid);
+  renderArenaChips();
+}
+
+async function runArenaCompare() {
+  const btn = document.getElementById('btnPgArena');
+  btn.disabled = true;
+  document.getElementById('arenaSummary').textContent = `Fanning out to ${arenaProviders.length} AIs in parallel...`;
+  try {
+    const res = await fetch('/api/ai/compare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provider_ids: arenaProviders,
+        prompt: document.getElementById('pgPrompt').value,
+        toggles: getToggles(),
+        prefer_live: document.getElementById('pgPreferLive').checked,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      document.getElementById('arenaSummary').textContent = 'ERROR: ' + (d.error || res.statusText);
+      return;
+    }
+    const s = d.summary;
+    document.getElementById('arenaSummary').textContent =
+      `ARENA (${d.mode} · ${d.provider_count} AIs): ${s.total_tokens_raw} → ${s.total_tokens_effective} tok (-${s.tokens_saved_pct}%) | Cache Hits: ${s.cache_hits} | Saved: $${Number(s.total_usd_saved).toFixed(6)}`;
+    document.getElementById('arenaResultsBody').innerHTML = d.results.map(r => `
+      <tr>
+        <td><strong>${escapeHtml(r.provider_name)}</strong></td>
+        <td>${escapeHtml(r.model)}</td>
+        <td class="num">${r.tokens_raw}→${r.tokens_effective}</td>
+        <td class="num" style="color:var(--ok)">-${r.tokens_saved_pct}%</td>
+        <td class="num">$${Number(r.input_cost_per_1m).toFixed(2)}</td>
+        <td class="num">${r.wall_ms}ms</td>
+        <td><span class="badge ${r.cache_hit ? 'hit' : 'cinter'}">${escapeHtml(r.execution_mode)}</span></td>
+      </tr>
+    `).join('');
+    await Promise.all([fetchHealth(), fetchAiHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// =====================================================================
+// TAB 3: UNIVERSAL PROXY & MULTI-AI PIPELINES
+// =====================================================================
+async function runProxySelfTest() {
+  const btn = document.getElementById('btnProxyTest');
+  btn.disabled = true;
+  const out = document.getElementById('proxyTestOut');
+  out.textContent = 'Sending 2 identical bloated requests through POST /v1/chat/completions...';
+  const payload = {
+    model: 'deepseek/deepseek-reasoner',
+    messages: [{
+      role: 'user',
+      content: '========================================\nWARN: retry pool\nWARN: retry pool\nWARN: retry pool\nWARN: retry pool\nExplain Cinter proxy compression cooling.',
+    }],
+  };
+  try {
+    const t = getToggles();
+    const hdrs = {
+      'Content-Type': 'application/json',
+      'X-Cinter-Live': 'false',
+      'X-Cinter-Tier0': String(t.tier0_cache),
+      'X-Cinter-Compaction': String(t.context_compaction),
+      'X-Cinter-Tool-Dedup': String(t.tool_dedup),
+      'X-Cinter-Ecore': String(t.ecore_cool),
+    };
+    const r1 = await fetch('/v1/chat/completions', { method: 'POST', headers: hdrs, body: JSON.stringify(payload) });
+    const d1 = await r1.json();
+    const r2 = await fetch('/v1/chat/completions', { method: 'POST', headers: hdrs, body: JSON.stringify(payload) });
+    const d2 = await r2.json();
+    out.textContent = [
+      '=== DROP-IN OPENAI PROXY VERIFICATION (POST /v1/chat/completions) ===',
+      `Call 1 (Cold): provider=${d1.cinter_telemetry.provider_id} | tokens=${d1.cinter_telemetry.tokens_raw} → ${d1.cinter_telemetry.tokens_effective} (-${d1.cinter_telemetry.tokens_saved_pct}%) | cache_hit=${d1.cinter_telemetry.cache_hit} | wall=${d1.cinter_telemetry.wall_ms}ms`,
+      `Call 2 (Warm): provider=${d2.cinter_telemetry.provider_id} | tokens=${d2.cinter_telemetry.tokens_raw} → ${d2.cinter_telemetry.tokens_effective} (-${d2.cinter_telemetry.tokens_saved_pct}%) | cache_hit=${d2.cinter_telemetry.cache_hit} | wall=${d2.cinter_telemetry.wall_ms}ms`,
+      `Response Headers: X-Cinter-Provider=${r2.headers.get('X-Cinter-Provider')} | X-Cinter-Cache-Hit=${r2.headers.get('X-Cinter-Cache-Hit')} | X-Cinter-Tokens-Saved-Pct=${r2.headers.get('X-Cinter-Tokens-Saved-Pct')}%`,
+    ].join('\n');
+    await Promise.all([fetchHealth(), fetchAiHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function fetchPipelines() {
+  const res = await fetch('/api/pipelines');
+  const data = await res.json();
+  pipelinesCache = data.pipelines || [];
+  const sel = document.getElementById('pipeSelect');
+  sel.innerHTML = pipelinesCache.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+  renderPipelinePreview();
+}
+
+function renderPipelinePreview() {
+  const pid = document.getElementById('pipeSelect').value;
+  const pipe = pipelinesCache.find(p => p.id === pid);
+  if (!pipe) return;
+  document.getElementById('pipeStepsPreview').textContent =
+    `${pipe.description}  |  Hops: ` + pipe.steps.map((s, i) => `${i + 1}. ${s.provider_id} (${s.role})`).join(' → ');
+}
+
+async function executePipeline() {
+  const btn = document.getElementById('btnRunPipe');
+  btn.disabled = true;
+  const pid = document.getElementById('pipeSelect').value;
+  document.getElementById('pipeOut').textContent = `Running multi-AI compression pipeline ${pid}...`;
+  try {
+    const res = await fetch(`/api/pipelines/${encodeURIComponent(pid)}/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: document.getElementById('pipePrompt').value,
+        toggles: getToggles(),
+        prefer_live: false,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      document.getElementById('pipeOut').textContent = 'ERROR: ' + (d.error || res.statusText);
+      return;
+    }
+    const lines = [
+      `=== PIPELINE: ${d.pipeline_name} (${d.mode}) ===`,
+      `Summary: ${d.summary.hop_count} hops | Tokens ${d.summary.total_tokens_raw} → ${d.summary.total_tokens_effective} (-${d.summary.tokens_saved_pct}%) | Cache Hits: ${d.summary.cache_hits} | Total Wall: ${d.summary.total_wall_ms}ms`,
+      '------------------------------------------------------------',
+      ...d.hops.map(h => `Hop ${h.step_index} [${h.provider_name} · ${h.role}]: ${h.tokens_raw}→${h.tokens_effective} tok (-${h.tokens_saved_pct}%) | ${h.wall_ms}ms | ${h.execution_mode}`),
+    ];
+    document.getElementById('pipeOut').textContent = lines.join('\n');
+    await Promise.all([fetchHealth(), fetchAiHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function createCustomPipeline() {
+  const name = document.getElementById('npName').value.trim();
+  const description = document.getElementById('npDesc').value.trim();
+  if (!name) return;
+  const steps = [
+    { provider_id: document.getElementById('npHop1').value, role: 'Hop 1 Lead', instruction: 'Analyze and structure the prompt.' },
+    { provider_id: document.getElementById('npHop2').value, role: 'Hop 2 Builder', instruction: 'Refine and expand solution.' },
+    { provider_id: document.getElementById('npHop3').value, role: 'Hop 3 Auditor', instruction: 'Verify accuracy and edge cases.' },
+  ];
+  const res = await fetch('/api/pipelines', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, description, steps }),
+  });
+  if (res.ok) {
+    document.getElementById('newPipeModal').close();
+    document.getElementById('npName').value = '';
+    document.getElementById('npDesc').value = '';
+    await fetchPipelines();
+  }
+}
+
+async function fetchAiHistory() {
+  const res = await fetch('/api/ai/history?limit=25');
+  const data = await res.json();
+  const tbody = document.getElementById('aiHistoryBody');
+  if (!data.dispatches.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted)">No AI dispatches recorded yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.dispatches.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.provider_name)}</strong></td>
+      <td>${escapeHtml(r.channel)}</td>
+      <td><span class="badge ${r.mode === 'PLAIN_PURE' ? 'plain' : 'cinter'}">${escapeHtml(r.mode)}</span></td>
+      <td><span class="badge ${r.cache_hit ? 'hit' : 'local'}">${escapeHtml(r.execution_mode)}</span></td>
+      <td class="num">${r.tokens_raw}→${r.tokens_effective}</td>
+      <td class="num" style="color:var(--ok)">-${r.tokens_saved_pct}%</td>
+      <td class="num">$${Number(r.usd_saved).toFixed(6)}</td>
+      <td class="num">${r.wall_ms}ms</td>
+      <td title="${escapeHtml(r.prompt_preview)}">${escapeHtml(r.prompt_preview.slice(0, 36))}</td>
+    </tr>
+  `).join('');
+}
+
+// =====================================================================
+// TAB 4: LOCAL TERMINAL (`claude`, `agy`, `shell`, + AI CLIs)
+// =====================================================================
+function selectRunner(r) {
+  currentRunner = r;
+  document.querySelectorAll('#runnerTabsBar button').forEach(b => b.classList.toggle('selected', b.id === 'tab_' + r));
+}
+
+function loadPreset(runner, cmd) {
+  selectRunner(runner);
+  document.getElementById('cmdInput').value = cmd;
+}
+
+function renderRunTelemetry(d) {
+  document.getElementById('mMode').textContent = d.mode;
+  document.getElementById('mTokens').textContent = `${d.tokens_raw} → ${d.tokens_effective} (-${d.tokens_saved_pct}%)`;
+  document.getElementById('mWall').textContent = `${d.wall_ms} ms`;
+  document.getElementById('mCpu').textContent = `${d.cpu_ms} ms`;
+  document.getElementById('mCache').textContent = d.cache_hit ? 'HIT (0 tok)' : 'MISS / LIVE';
+}
+
+async function runTerminal() {
+  const btn = document.getElementById('btnExec');
+  btn.disabled = true;
+  document.getElementById('termOut').textContent = `Running local ${currentRunner}...`;
+  try {
+    const res = await fetch('/api/terminal/exec', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        runner: currentRunner,
+        input: document.getElementById('cmdInput').value,
+        cwd: document.getElementById('cwdInput').value,
+        toggles: getToggles(),
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      document.getElementById('termOut').textContent = 'ERROR: ' + (d.error || res.statusText);
+      return;
+    }
+    renderRunTelemetry(d);
+    document.getElementById('termOut').textContent = [
+      `$ ${d.argv.join(' ')}`,
+      `[exit=${d.exit_code} | mode=${d.mode} | wall=${d.wall_ms}ms | cpu=${d.cpu_ms}ms | cache_hit=${d.cache_hit}]`,
+      '------------------------------------------------------------',
+      d.stdout || '',
+      d.stderr ? `\n[stderr]\n${d.stderr}` : '',
+    ].join('\n');
+    await Promise.all([fetchHealth(), fetchTermHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function runLiveAB() {
+  const btn = document.getElementById('btnLiveAB');
+  btn.disabled = true;
+  document.getElementById('termOut').textContent = `Running Live Local A/B (Plain vs. Cinter Cold vs. Cinter Warm) on ${currentRunner}...`;
+  try {
+    const res = await fetch('/api/terminal/ab', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        runner: currentRunner,
+        input: document.getElementById('cmdInput').value,
+        cwd: document.getElementById('cwdInput').value,
+        toggles: getToggles(),
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      document.getElementById('termOut').textContent = 'ERROR: ' + (d.error || res.statusText);
+      return;
+    }
+    renderRunTelemetry(d.cinter_warm);
+    const s = d.summary;
+    document.getElementById('termOut').textContent = [
+      `=== LIVE LOCAL A/B COMPARISON (${d.runner}) ===`,
+      `1. PLAIN / PURE (all OFF):   wall=${s.plain_wall_ms} ms | tokens=${d.plain.tokens_raw} → ${d.plain.tokens_effective} | cpu=${d.plain.cpu_ms} ms`,
+      `2. CINTER COLD  (selected):  wall=${s.cinter_cold_wall_ms} ms | tokens=${d.cinter_cold.tokens_raw} → ${d.cinter_cold.tokens_effective} (-${s.cold_tokens_saved_pct}%) | cpu=${d.cinter_cold.cpu_ms} ms`,
+      `3. CINTER WARM  (Tier-0):    wall=${s.cinter_warm_wall_ms} ms | tokens=${d.cinter_warm.tokens_raw} → ${d.cinter_warm.tokens_effective} (-${s.warm_tokens_saved_pct}%) | cache_hit=${s.warm_cache_hit}`,
+      `>>> MEASURED LOCAL SPEEDUP (Plain → Cinter Warm): ${s.warm_speedup_x}x faster`,
+      '------------------------------------------------------------',
+      d.cinter_warm.stdout || d.cinter_warm.stderr || '(no output)',
+    ].join('\n');
+    await Promise.all([fetchHealth(), fetchTermHistory()]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function clearCache() {
+  const res = await fetch('/api/cache/clear', { method: 'POST' });
+  const d = await res.json();
+  const msg = `Tier-0 SQLite cache cleared (${d.cleared_entries} entries removed). Ready for cold-start comparison.`;
+  document.getElementById('termOut').textContent = msg;
+  document.getElementById('pgOutput').textContent = msg;
+  await fetchHealth();
+}
+
+async function fetchTermHistory() {
+  const res = await fetch('/api/terminal/history?limit=15');
+  const d = await res.json();
+  const tbody = document.getElementById('termHistoryBody');
+  if (!d.runs.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No runs yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = d.runs.map(r => `
+    <tr>
+      <td>${escapeHtml(r.runner)}</td>
+      <td><span class="badge ${r.mode === 'PLAIN_PURE' ? 'plain' : 'cinter'}">${escapeHtml(r.mode)}</span></td>
+      <td title="${escapeHtml(r.raw_command)}">${escapeHtml(r.raw_command.slice(0, 34))}</td>
+      <td class="num">${r.tokens_raw}→${r.tokens_effective}</td>
+      <td class="num">${r.wall_ms}ms</td>
+      <td>${r.cache_hit ? '<span class="badge hit">HIT</span>' : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+// =====================================================================
+// TAB 5: PAIRED A/B BENCHMARKS & FLEET ROI
+// =====================================================================
+function renderBenchmark(b) {
+  document.getElementById('kTokens').textContent = `-${b.tokens_saved_pct}%`;
+  document.getElementById('kTokensSub').textContent = `${b.baseline_tokens.toLocaleString()} → ${b.cinter_tokens.toLocaleString()}`;
+  document.getElementById('kTools').textContent = `-${b.tool_calls_saved_pct}%`;
+  document.getElementById('kToolsSub').textContent = `${b.baseline_tool_calls} → ${b.cinter_tool_calls} calls`;
+  document.getElementById('kSpeed').textContent = `${b.speedup_x}x`;
+  document.getElementById('kSpeedSub').textContent = `${b.baseline_wall_ms} → ${b.cinter_wall_ms} ms`;
+  document.getElementById('kEnergy').textContent = `-${b.energy_saved_pct}%`;
+  document.getElementById('kEnergySub').textContent = `${b.baseline_energy_mj} → ${b.cinter_energy_mj} mJ`;
+  document.getElementById('kUsd').textContent = `$${Math.round(b.annualized_savings_100_devs_usd).toLocaleString()}`;
+
+  document.getElementById('workloadBody').innerHTML = b.workloads.map(w => {
+    const plainVal = w.plain_tokens !== undefined ? `${w.plain_tokens.toLocaleString()} tok` : `${w.plain_calls} calls`;
+    const cintVal = w.cinter_tokens !== undefined ? `${w.cinter_tokens.toLocaleString()} tok` : `${w.cinter_calls} calls`;
+    return `
+      <tr>
+        <td>${escapeHtml(w.name)}</td>
+        <td class="num">${plainVal}</td>
+        <td class="num">${cintVal}</td>
+        <td class="num" style="color:var(--ok)">-${w.saved_pct}%</td>
+        <td class="num">${w.plain_ms} → ${w.cinter_ms} ms</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function runBenchmark() {
+  const btn = document.getElementById('btnBench');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/benchmarks/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ toggles: getToggles() }),
+    });
+    const b = await res.json();
+    renderBenchmark(b);
+    await fetchBenchHistory();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function runAblation() {
+  const btn = document.getElementById('btnAblation');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/benchmarks/ablation', { method: 'POST' });
+    const d = await res.json();
+    if (d.runs && d.runs.length) renderBenchmark(d.runs[d.runs.length - 1]);
+    await fetchBenchHistory();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function fetchBenchHistory() {
+  const res = await fetch('/api/benchmarks/history?limit=15');
+  const d = await res.json();
+  const tbody = document.getElementById('benchHistoryBody');
+  if (!d.runs.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No benchmark runs yet.</td></tr>';
+    return;
+  }
+  renderBenchmark(d.runs[0]);
+  tbody.innerHTML = d.runs.map(r => {
+    const t = r.toggles;
+    const flags = [t.tier0_cache ? 'T0' : '·', t.context_compaction ? 'CC' : '·', t.tool_dedup ? 'TD' : '·', t.ecore_cool ? 'EC' : '·'].join('/');
+    return `
+      <tr>
+        <td>${r.id.slice(0, 10)}</td>
+        <td><span class="badge ${flags === '·/·/·/·' ? 'plain' : 'cinter'}">${flags}</span></td>
+        <td class="num">-${r.tokens_saved_pct}%</td>
+        <td class="num">-${r.tool_calls_saved_pct}%</td>
+        <td class="num">${r.speedup_x}x</td>
+        <td class="num">-${r.energy_saved_pct}%</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function calculateFleetRoi() {
+  const res = await fetch('/api/roi/calculate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      engineers: Number(document.getElementById('roiEng').value || 100),
+      prompts_per_dev_day: Number(document.getElementById('roiPpd').value || 120),
+      avg_tokens_per_prompt: Number(document.getElementById('roiTpp').value || 6500),
+      provider_ids: arenaProviders,
+      toggles: getToggles(),
+    }),
+  });
+  const d = await res.json();
+  document.getElementById('roiHeadline').innerHTML = `
+    <div class="metric-box"><div class="metric-label">Annual Plain Spend</div><div class="metric-val">$${Number(d.annual_plain_usd).toLocaleString()}</div></div>
+    <div class="metric-box"><div class="metric-label">Annual Cinter Spend</div><div class="metric-val cool">$${Number(d.annual_cinter_usd).toLocaleString()}</div></div>
+    <div class="metric-box"><div class="metric-label">Annualized Savings</div><div class="metric-val ok">$${Number(d.annual_saved_usd).toLocaleString()}/yr</div></div>
+    <div class="metric-box"><div class="metric-label">Monthly Savings</div><div class="metric-val ok">$${Number(d.monthly_saved_usd).toLocaleString()}/mo</div></div>
+    <div class="metric-box"><div class="metric-label">Energy Cooled</div><div class="metric-val cool">-${d.energy_reduction_pct}%</div></div>
+  `;
+  document.getElementById('roiTableBody').innerHTML = d.per_provider.map(p => `
+    <tr>
+      <td><strong>${escapeHtml(p.name)}</strong></td>
+      <td class="num">$${Number(p.input_cost_per_1m).toFixed(2)}</td>
+      <td class="num">$${Number(p.annual_plain_usd).toLocaleString()}</td>
+      <td class="num">$${Number(p.annual_cinter_usd).toLocaleString()}</td>
+      <td class="num" style="color:var(--ok)">$${Number(p.annual_saved_usd).toLocaleString()}/yr</td>
+    </tr>
+  `).join('');
+}
+
+// =====================================================================
+// TOP 100 DEVICES & TOP 5 OS — AUTO-DETECT, DROPDOWN & SQL EXPLORER
+// =====================================================================
+function collectBrowserHardwareHints() {
+  let gpuRenderer = '';
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (gl) {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) gpuRenderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '';
+    }
+  } catch (_) {}
+  const host = window.location.hostname;
+  return {
+    user_agent: navigator.userAgent || '',
+    platform: navigator.platform || '',
+    screen_width: window.screen ? window.screen.width : window.innerWidth,
+    screen_height: window.screen ? window.screen.height : window.innerHeight,
+    max_touch_points: navigator.maxTouchPoints || 0,
+    hardware_concurrency: navigator.hardwareConcurrency || 0,
+    device_memory_gb: navigator.deviceMemory || 0,
+    gpu_renderer: gpuRenderer,
+    is_local_host: host === '127.0.0.1' || host === 'localhost',
+  };
+}
+
+function populateDeviceDropdowns(devices) {
+  const groups = { phone: [], tablet: [], laptop: [], desktop: [] };
+  for (const d of devices) {
+    if (groups[d.device_type]) groups[d.device_type].push(d);
+  }
+  const labels = {
+    phone: 'Phones (30)',
+    tablet: 'Tablets (20)',
+    laptop: 'Laptops (30)',
+    desktop: 'Desktops (20)',
+  };
+  const html = Object.entries(groups).map(([k, list]) =>
+    `<optgroup label="${labels[k]}">` +
+    list.map(d => `<option value="${d.id}">#${String(d.rank).padStart(3,'0')} ${escapeHtml(d.make)} ${escapeHtml(d.model)} · ${escapeHtml(d.os_name)} · ${escapeHtml(d.chip_name)} (${d.ram_gb}GB/${d.storage_gb}GB)</option>`).join('') +
+    `</optgroup>`
+  ).join('');
+
+  document.getElementById('globalDeviceSelect').innerHTML = html;
+  document.getElementById('ovDeviceId').innerHTML = html;
+}
+
+function applyActiveDeviceProfileUI(prof) {
+  if (!prof) return;
+  activeDeviceProfile = prof;
+  const s = prof.effective_specs;
+  const c = prof.cooling_config;
+
+  const badge = document.getElementById('devModeBadge');
+  badge.textContent = prof.selection_mode === 'manual' ? 'MANUAL OVERRIDE' : 'AUTO-DETECTED';
+  badge.className = 'badge ' + (prof.selection_mode === 'manual' ? 'cinter' : 'hit');
+
+  const gDev = document.getElementById('globalDeviceSelect');
+  if (gDev.options.length) gDev.value = prof.device_id;
+  document.getElementById('globalOsSelect').value = prof.os_id;
+
+  document.getElementById('deviceSpecsRibbon').innerHTML = `
+    <span><strong>${escapeHtml(s.make)} ${escapeHtml(s.model)}</strong> (${escapeHtml(prof.device_type)})</span>
+    <span>OS: <strong>${escapeHtml(prof.os_name)}</strong></span>
+    <span>Chip: <strong>${escapeHtml(s.chip)}</strong></span>
+    <span>CPU: ${escapeHtml(s.cpu)}</span>
+    <span>GPU: ${escapeHtml(s.gpu)}</span>
+    <span>RAM: <strong>${s.ram_gb} GB</strong></span>
+    <span>Storage: <strong>${s.storage_gb >= 1024 ? (s.storage_gb / 1024) + ' TB' : s.storage_gb + ' GB'}</strong></span>
+    <span>Local LLM: <strong>≤${s.max_local_model_b}B</strong></span>
+    <span>Max Arena: <strong>${c.max_concurrent_arena}x</strong></span>
+    <span>Power: <strong>${escapeHtml(c.power_mode)}</strong></span>
+  `;
+
+  // Populate Manual Override form
+  document.getElementById('ovMode').value = prof.selection_mode;
+  if (document.getElementById('ovDeviceId').options.length) document.getElementById('ovDeviceId').value = prof.device_id;
+  document.getElementById('ovOsId').value = prof.os_id;
+  document.getElementById('ovUiLayout').value = c.ui_layout || 'auto';
+  document.getElementById('ovMake').value = prof.overrides.make_override || '';
+  document.getElementById('ovModel').value = prof.overrides.model_override || '';
+  document.getElementById('ovChip').value = prof.overrides.chip_override || '';
+  document.getElementById('ovCpu').value = prof.overrides.cpu_override || '';
+  document.getElementById('ovGpu').value = prof.overrides.gpu_override || '';
+  document.getElementById('ovRam').value = prof.overrides.ram_gb_override || '';
+  document.getElementById('ovStorage').value = prof.overrides.storage_gb_override || '';
+  document.getElementById('ovPowerMode').value = c.power_mode || 'balanced';
+  document.getElementById('ovMaxCtx').value = c.max_context_tokens || 64000;
+  document.getElementById('ovMaxArena').value = c.max_concurrent_arena || 4;
+  document.getElementById('ovCacheCap').value = c.cache_cap_mb || 512;
+  document.getElementById('ovAutoToggles').checked = Boolean(c.auto_apply_toggles);
+  document.getElementById('ovStatusNote').textContent =
+    `Active Scheduler: ${prof.os_scheduler} · ${c.thermal_headroom_note}`;
+
+  // Apply explicit UI layout override on body if chosen
+  if (c.ui_layout && c.ui_layout !== 'auto') {
+    document.body.setAttribute('data-ui-layout', c.ui_layout);
+  } else {
+    document.body.removeAttribute('data-ui-layout');
+  }
+
+  // Optionally sync Cinter cooling toggles to device recommendations
+  if (c.auto_apply_toggles && c.recommended_toggles) {
+    for (const [k, v] of Object.entries(c.recommended_toggles)) {
+      const el = document.getElementById('t_' + k);
+      if (el) el.checked = Boolean(v);
+    }
+    syncToggleUI();
+  }
+}
+
+async function runClientAutoDetect(forceReset) {
+  const btn = document.getElementById('btnAutoDetect');
+  btn.disabled = true;
+  try {
+    const hints = collectBrowserHardwareHints();
+    if (forceReset) {
+      const res = await fetch('/api/devices/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selection_mode: 'auto', reset_to_autodetect: true, client_hints: hints }),
+      });
+      if (res.ok) applyActiveDeviceProfileUI(await res.json());
+    } else {
+      const res = await fetch('/api/devices/autodetect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...hints, persist: true }),
+      });
+      if (res.ok) {
+        const d = await res.json();
+        applyActiveDeviceProfileUI(d.active_profile);
+      }
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function onGlobalDeviceDropdownChange() {
+  const devId = document.getElementById('globalDeviceSelect').value;
+  const dev = allDevicesCatalog.find(d => d.id === devId);
+  const res = await fetch('/api/devices/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      selection_mode: 'manual',
+      device_id: devId,
+      os_id: dev ? dev.os_id : document.getElementById('globalOsSelect').value,
+    }),
+  });
+  if (res.ok) applyActiveDeviceProfileUI(await res.json());
+}
+
+async function onGlobalOsDropdownChange() {
+  const osId = document.getElementById('globalOsSelect').value;
+  const res = await fetch('/api/devices/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      selection_mode: 'manual',
+      device_id: document.getElementById('globalDeviceSelect').value,
+      os_id: osId,
+    }),
+  });
+  if (res.ok) applyActiveDeviceProfileUI(await res.json());
+}
+
+async function saveDetailedManualOverride() {
+  const ramVal = document.getElementById('ovRam').value.trim();
+  const stoVal = document.getElementById('ovStorage').value.trim();
+  const payload = {
+    selection_mode: document.getElementById('ovMode').value,
+    device_id: document.getElementById('ovDeviceId').value,
+    os_id: document.getElementById('ovOsId').value,
+    make_override: document.getElementById('ovMake').value.trim(),
+    model_override: document.getElementById('ovModel').value.trim(),
+    chip_override: document.getElementById('ovChip').value.trim(),
+    cpu_override: document.getElementById('ovCpu').value.trim(),
+    gpu_override: document.getElementById('ovGpu').value.trim(),
+    ram_gb_override: ramVal ? Number(ramVal) : null,
+    storage_gb_override: stoVal ? Number(stoVal) : null,
+    max_context_tokens: Number(document.getElementById('ovMaxCtx').value || 64000),
+    max_concurrent_arena: Number(document.getElementById('ovMaxArena').value || 4),
+    cache_cap_mb: Number(document.getElementById('ovCacheCap').value || 512),
+    ui_layout: document.getElementById('ovUiLayout').value,
+    power_mode: document.getElementById('ovPowerMode').value,
+    auto_apply_toggles: document.getElementById('ovAutoToggles').checked,
+  };
+  const res = await fetch('/api/devices/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (res.ok) {
+    applyActiveDeviceProfileUI(await res.json());
+    document.getElementById('ovStatusNote').textContent = '✓ Detailed manual override saved to SQLite `device_active_config`.';
+  }
+}
+
+async function selectDeviceFromTable(devId, osId) {
+  const res = await fetch('/api/devices/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ selection_mode: 'manual', device_id: devId, os_id: osId }),
+  });
+  if (res.ok) applyActiveDeviceProfileUI(await res.json());
+}
+
+function setDevTypeFilter(t) {
+  devTypeFilter = t;
+  document.querySelectorAll('#devTypeChips .chip').forEach(el => {
+    const txt = el.textContent.toLowerCase();
+    el.classList.toggle('active', (t === 'all' && txt.startsWith('all')) || txt.startsWith(t));
+  });
+  runDeviceSqlQuery();
+}
+
+function setDevOsFilter(osId) {
+  document.getElementById('devOsFilter').value = osId;
+  document.querySelectorAll('#top5OsGrid .os-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.os === osId);
+  });
+  runDeviceSqlQuery();
+}
+
+async function bootstrapDevicesDb() {
+  const res = await fetch('/api/devices?limit=100');
+  const data = await res.json();
+  allDevicesCatalog = data.devices || [];
+  populateDeviceDropdowns(allDevicesCatalog);
+
+  // Populate Top 5 OS cards
+  document.getElementById('top5OsGrid').innerHTML = (data.operating_systems || []).map(o => `
+    <div class="os-card" data-os="${o.id}" onclick="setDevOsFilter('${o.id}')">
+      <div class="row" style="justify-content:space-between;">
+        <span class="os-name">#${o.market_rank} ${escapeHtml(o.name)}</span>
+        <span class="badge cinter">${o.device_count} devices</span>
+      </div>
+      <div class="os-sub">${escapeHtml(o.vendor)} · Avg ${o.avg_ram_gb}GB RAM · ≤${o.max_local_model_b}B LLM</div>
+      <div class="os-policy">${escapeHtml(o.default_scheduler)}</div>
+    </div>
+  `).join('');
+
+  // Populate Make filter dropdown
+  const makeSel = document.getElementById('devMakeFilter');
+  makeSel.innerHTML = '<option value="all">All Makes</option>' +
+    (data.makes || []).map(m => `<option value="${escapeHtml(m.make)}">${escapeHtml(m.make)} (${m.device_count})</option>`).join('');
+
+  renderDevicesTable(allDevicesCatalog, data.total_registry);
+  await fetchDeviceAnalytics();
+  await runClientAutoDetect(false);
+}
+
+async function runDeviceSqlQuery() {
+  const params = new URLSearchParams();
+  if (devTypeFilter && devTypeFilter !== 'all') params.set('device_type', devTypeFilter);
+  const osId = document.getElementById('devOsFilter').value;
+  if (osId !== 'all') params.set('os_id', osId);
+  const make = document.getElementById('devMakeFilter').value;
+  if (make !== 'all') params.set('make', make);
+  const minRam = document.getElementById('devMinRam').value;
+  if (minRam) params.set('min_ram_gb', minRam);
+  const minSto = document.getElementById('devMinStorage').value;
+  if (minSto) params.set('min_storage_gb', minSto);
+  const q = document.getElementById('devSearch').value.trim();
+  if (q) params.set('search', q);
+  const [sortCol, sortOrd] = (document.getElementById('devSortBy').value || 'rank:asc').split(':');
+  params.set('sort_by', sortCol);
+  params.set('order', sortOrd);
+
+  const res = await fetch('/api/devices?' + params.toString());
+  const data = await res.json();
+  renderDevicesTable(data.devices || [], data.total_registry || 100);
+}
+
+function renderDevicesTable(devices, total) {
+  document.getElementById('devSqlCount').textContent = `${devices.length} / ${total} matched via SQL JOIN`;
+  const tbody = document.getElementById('devicesSqlBody');
+  if (!devices.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="color:var(--muted)">No devices match your SQL filters.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = devices.map(d => `
+    <tr>
+      <td>#${String(d.rank).padStart(3, '0')}</td>
+      <td><span class="badge ${d.device_type === 'desktop' ? 'live' : (d.device_type === 'laptop' ? 'cinter' : 'local')}">${escapeHtml(d.device_type)}</span></td>
+      <td><strong>${escapeHtml(d.make)}</strong> ${escapeHtml(d.model)}</td>
+      <td>${escapeHtml(d.os_name)}</td>
+      <td>${escapeHtml(d.chip_name)}</td>
+      <td>${escapeHtml(d.cpu)}</td>
+      <td>${escapeHtml(d.gpu)}</td>
+      <td class="num">${d.ram_gb} GB</td>
+      <td class="num">${d.storage_gb >= 1024 ? (d.storage_gb / 1024) + ' TB' : d.storage_gb + ' GB'}</td>
+      <td class="num" style="color:var(--ok)">≤${d.max_local_model_b}B</td>
+      <td class="num">${d.thermal_envelope_w}W</td>
+      <td><button class="sm" onclick="selectDeviceFromTable('${d.id}','${d.os_id}')">Use</button></td>
+    </tr>
+  `).join('');
+}
+
+async function fetchDeviceAnalytics() {
+  const res = await fetch('/api/devices/analytics');
+  const d = await res.json();
+  document.getElementById('analyticsByTypeBody').innerHTML = (d.by_type || []).map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.device_type)}</strong></td>
+      <td class="num">${r.count}</td>
+      <td class="num">${r.avg_ram_gb} GB</td>
+      <td class="num">${r.avg_storage_gb} GB</td>
+      <td class="num">${r.avg_watts}W</td>
+      <td class="num" style="color:var(--ok)">≤${r.peak_local_model_b}B</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('analyticsByVendorBody').innerHTML = (d.by_chip_vendor || []).map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.vendor)}</strong></td>
+      <td class="num">${r.device_count}</td>
+      <td class="num">${r.avg_npu_tops}</td>
+      <td class="num">${r.avg_ram_gb} GB</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('analyticsTopLocalBody').innerHTML = (d.top_local_ai_devices || []).map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.make)} ${escapeHtml(r.model)}</strong></td>
+      <td>${escapeHtml(r.os_name)}</td>
+      <td>${escapeHtml(r.chip_name)}</td>
+      <td class="num">${r.ram_gb} GB</td>
+      <td class="num" style="color:var(--ok)">≤${r.max_local_model_b}B</td>
+      <td class="num">${r.thermal_envelope_w}W</td>
+    </tr>
+  `).join('');
+}
+
+// Bootstrap
+for (const id of ['t_tier0_cache', 't_context_compaction', 't_tool_dedup', 't_ecore_cool']) {
+  document.getElementById(id).addEventListener('change', syncToggleUI);
+}
+
+syncToggleUI();
+fetchHealth();
+fetchIntegrations();
+bootstrapDevicesDb();
+fetchPipelines();
+fetchAiHistory();
+fetchTermHistory();
+fetchBenchHistory();
+calculateFleetRoi();
+</script>
+</body>
+</html>

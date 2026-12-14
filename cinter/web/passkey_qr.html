@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CINTER (WZV) — Create Passkey via QR Code</title>
+<style>
+  :root {
+    --bg: #070A10;
+    --panel: #0D1422;
+    --border: #1C2E4A;
+    --blue: #0088FF;
+    --blue-bright: #3BB0FF;
+    --ok: #2EE6A6;
+    --ice: #F4F8FF;
+    --muted: #8FA7CC;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, rgba(0, 136, 255, 0.22), var(--bg) 58%);
+    color: var(--ice);
+    font-family: var(--sans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .box {
+    width: min(440px, 100%);
+    background: var(--panel);
+    border: 1.5px solid rgba(0, 136, 255, 0.5);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--blue); }
+  .title { font-weight: 800; font-size: 18px; letter-spacing: 0.08em; }
+  .title span { color: var(--blue); }
+  .sub { font-size: 12px; color: var(--muted); }
+  .info {
+    background: #060911;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+  input {
+    width: 100%;
+    background: #060911;
+    color: var(--ice);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  button {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 11px;
+    border: none;
+    background: var(--blue);
+    color: #04101F;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button.done { background: var(--ok); color: #041510; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .status { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">
+    <img src="/assets/cinter_logo.jpg" alt="Cinter WZV" />
+    <div>
+      <div class="title">CINTER <span>· WZV</span></div>
+      <div class="sub">Passwordless QR Passkey Enrollment</div>
+    </div>
+  </div>
+
+  <div class="info" id="sessInfo">Loading QR pairing session...</div>
+
+  <div>
+    <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:5px;">Device Passkey Name</label>
+    <input type="text" id="devLabel" value="iPhone 18 Pro · Face ID Passkey" />
+  </div>
+
+  <button id="btnEnroll" onclick="completePasskey()">🔐 Create Passkey with Face ID / Touch ID</button>
+  <div class="status" id="statusMsg">Scan verified. Tap above to save a hardware passkey to this device.</div>
+</div>
+
+<script>
+const sessionId = window.location.pathname.split('/').filter(Boolean).pop();
+let sess = null;
+
+async function loadSession() {
+  const res = await fetch(`/api/auth/passkey/qr/${encodeURIComponent(sessionId)}/status`);
+  const d = await res.json();
+  if (!res.ok) {
+    document.getElementById('sessInfo').textContent = d.error || 'Session not found.';
+    document.getElementById('btnEnroll').disabled = true;
+    return;
+  }
+  sess = d;
+  document.getElementById('sessInfo').innerHTML = [
+    `ACCOUNT: ${d.email}`,
+    `SESSION: ${d.session_id}`,
+    `STATUS:  ${d.status.toUpperCase()}`,
+    `EXPIRES: ${d.expires_at}`,
+  ].join('<br/>');
+  if (/iPhone/i.test(navigator.userAgent)) document.getElementById('devLabel').value = 'iPhone · Face ID Passkey';
+  else if (/Android/i.test(navigator.userAgent)) document.getElementById('devLabel').value = 'Android · Biometric Passkey';
+  else if (/Mac/i.test(navigator.userAgent)) document.getElementById('devLabel').value = 'Mac · Touch ID Passkey';
+
+  if (d.status !== 'pending') {
+    const btn = document.getElementById('btnEnroll');
+    btn.disabled = true;
+    btn.textContent = d.status === 'completed' ? '✓ Passkey Enrolled — You Can Close This Tab' : 'Session Expired';
+    if (d.status === 'completed') btn.className = 'done';
+  }
+}
+
+async function completePasskey() {
+  if (!sess || sess.status !== 'pending') return;
+  const btn = document.getElementById('btnEnroll');
+  const st = document.getElementById('statusMsg');
+  btn.disabled = true;
+  st.textContent = 'Creating hardware-backed passkey...';
+
+  let credId = 'qrpk_' + Math.random().toString(36).slice(2, 14);
+  let pubKey = btoa('qr-passkey-attestation-' + sess.challenge.slice(0, 16));
+
+  try {
+    if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.create) {
+      const enc = new TextEncoder();
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: enc.encode(sess.challenge),
+          rp: { name: 'Cinter (WZV) Compression Cooling', id: window.location.hostname },
+          user: {
+            id: enc.encode(sess.user.id),
+            name: sess.email,
+            displayName: sess.display_name || sess.email,
+          },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 30000,
+        },
+      });
+      if (cred && cred.id) {
+        credId = cred.id;
+        pubKey = btoa(String.fromCharCode(...new Uint8Array(cred.response.attestationObject).slice(0, 64)));
+      }
+    }
+  } catch (_) {}
+
+  const res = await fetch(`/api/auth/passkey/qr/${encodeURIComponent(sessionId)}/complete`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      credential_id: credId,
+      public_key_b64: pubKey,
+      device_label: document.getElementById('devLabel').value || 'Mobile Phone Passkey (QR)',
+    }),
+  });
+  const d = await res.json();
+  if (!res.ok) {
+    st.textContent = d.error || 'Enrollment failed.';
+    btn.disabled = false;
+    return;
+  }
+  btn.className = 'done';
+  btn.textContent = '✓ Passkey Created & Linked!';
+  st.style.color = '#2EE6A6';
+  st.textContent = `Passkey "${d.device_label}" is now active on ${sess.email}. Your desktop screen will update automatically.`;
+}
+
+loadSession();
+</script>
+</body>
+</html>

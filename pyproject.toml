@@ -1,0 +1,11 @@
+[project]
+name = "cinter"
+version = "1.0.0"
+description = "Cinter — Compression Cooling Technology (WZV): Full-stack Top 100 AI Universal Compression Cooling Hub, OpenAI/Anthropic Proxy, Multi-AI Arena, Pipelines, Local Terminal & VC Benchmark Platform"
+requires-python = ">=3.11"
+dependencies = [
+    "starlette>=1.0.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.10.0",
+    "httpx>=0.27.0",
+]
