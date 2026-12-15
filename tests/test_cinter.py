@@ -1134,6 +1134,19 @@ class TestCinterComprehensive(unittest.TestCase):
         self.assertEqual(r_bees.status_code, 200)
         self.assertIn("bees", r_bees.json())
 
+    def test_31_waitlist_signup_validation_and_dedupe(self) -> None:
+        bad = self.client.post("/api/waitlist", json={"email": "not-an-email"})
+        self.assertEqual(bad.status_code, 400)
+        ok = self.client.post("/api/waitlist", json={"email": "Fan@Example.com"})
+        self.assertEqual(ok.status_code, 201)
+        self.assertFalse(ok.json()["duplicate"])
+        dup = self.client.post("/api/waitlist", json={"email": "fan@example.com"})
+        self.assertEqual(dup.status_code, 200)
+        self.assertTrue(dup.json()["duplicate"])
+        with CinterDB(self.db_path).connect() as conn:
+            n = conn.execute("SELECT COUNT(*) FROM waitlist_leads").fetchone()[0]
+        self.assertEqual(n, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

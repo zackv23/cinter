@@ -139,6 +139,19 @@ def _parse_toggles(raw_toggles: Any) -> CinterToggles:
 
 def create_app(db_path: str | Path = DEFAULT_DB_PATH) -> Starlette:
     db = CinterDB(db_path)
+
+    async def waitlist_join(request: Request) -> Response:
+        import re as _re
+
+        try:
+            body = await request.json()
+        except Exception:
+            body = {}
+        email = str((body or {}).get("email", "")).strip().lower() if isinstance(body, dict) else ""
+        if len(email) > 254 or not _re.fullmatch(r"[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}", email):
+            return JSONResponse({"ok": False, "error": "invalid_email"}, status_code=400)
+        created = db.add_waitlist_lead(email, str(body.get("source", "web")))
+        return JSONResponse({"ok": True, "duplicate": not created}, status_code=201 if created else 200)
     ensure_devices_seeded(db)
     ensure_200_devices_and_configs_seeded(db)
     ensure_giant_database_seeded(db)
@@ -924,6 +937,7 @@ def create_app(db_path: str | Path = DEFAULT_DB_PATH) -> Starlette:
         Route("/assets/cinter_logo.svg", asset_svg, methods=["GET"]),
         Route("/assets/cinter_logo.jpg", asset_jpg, methods=["GET"]),
         Route("/api/health", health, methods=["GET"]),
+        Route("/api/waitlist", waitlist_join, methods=["POST"]),
         # Passwordless Google, Apple & GitHub Sign-In + Optional 2FA Biometrics + Free Benchmark + $5/mo Pro
         Route("/api/auth/providers", auth_providers, methods=["GET"]),
         Route("/api/auth/me", auth_me, methods=["GET"]),

@@ -38,6 +38,15 @@ class CinterDB:
         finally:
             conn.close()
 
+    def add_waitlist_lead(self, email: str, source: str = "web") -> bool:
+        """Insert a lead; return True if new, False if duplicate."""
+        with self.connect() as conn:
+            cur = conn.execute(
+                "INSERT OR IGNORE INTO waitlist_leads (email, source, created_at) VALUES (?, ?, ?)",
+                (email, source[:40], utc_now()),
+            )
+            return cur.rowcount > 0
+
     def _init_schema(self) -> None:
         with self.connect() as conn:
             conn.executescript(
@@ -253,6 +262,13 @@ class CinterDB:
                 CREATE INDEX IF NOT EXISTS idx_dcfg_device ON device_configs(device_id);
                 CREATE INDEX IF NOT EXISTS idx_dcfg_runtime ON device_configs(runtime);
                 CREATE INDEX IF NOT EXISTS idx_dcfg_profile ON device_configs(power_profile);
+
+                CREATE TABLE IF NOT EXISTS waitlist_leads (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    email TEXT NOT NULL UNIQUE,
+                    source TEXT NOT NULL DEFAULT 'web',
+                    created_at TEXT NOT NULL
+                );
 
                 CREATE TABLE IF NOT EXISTS users (
                     id TEXT PRIMARY KEY,

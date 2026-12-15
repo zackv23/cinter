@@ -4,6 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CINTER (WZV) — 67.3× Faster Local AI · $5/mo · 200 Devices &amp; 3,600+ Exact Configs</title>
+<meta name="description" content="Cinter compresses local-AI context and caches model loads: 67.3x faster loading (33.78 ms to 0.502 ms) measured on Apple Silicon. Free benchmark, $5/mo Pro for 200+ devices and 3,600+ exact configs." />
+<meta name="theme-color" content="#0b0f14" />
+<link rel="canonical" href="https://zackv23.github.io/cinter/" />
+<link rel="icon" href="/assets/cinter_logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cinter (WZV)" />
+<meta property="og:title" content="Cinter: 67.3x Faster Local AI Loading, Cooler Silicon, $5/mo" />
+<meta property="og:description" content="Cinter compresses local-AI context and caches model loads: 67.3x faster loading (33.78 ms to 0.502 ms) measured on Apple Silicon. Free benchmark, $5/mo Pro for 200+ devices and 3,600+ exact configs." />
+<meta property="og:url" content="https://zackv23.github.io/cinter/" />
+<meta property="og:image" content="https://zackv23.github.io/cinter/assets/cinter_logo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cinter: 67.3x Faster Local AI Loading, $5/mo" />
+<meta name="twitter:description" content="Cinter compresses local-AI context and caches model loads: 67.3x faster loading (33.78 ms to 0.502 ms) measured on Apple Silicon. Free benchmark, $5/mo Pro for 200+ devices and 3,600+ exact configs." />
+<meta name="twitter:image" content="https://zackv23.github.io/cinter/assets/cinter_logo.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cinter","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, iOS","description":"Cinter compresses local-AI context and caches model loads: 67.3x faster loading (33.78 ms to 0.502 ms) measured on Apple Silicon. Free benchmark, $5/mo Pro for 200+ devices and 3,600+ exact configs.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"USD"}}</script>
 <style>
   :root {
     --bg: #070A10;
@@ -1043,6 +1058,14 @@ STDOUT: 2.1.346 (Claude Code)</pre>
     </div>
   </section>
 
+  <section id="waitlist" style="max-width:960px;margin:28px auto;padding:22px;border:1px solid var(--line,#26303c);border-radius:12px;text-align:center;">
+    <h2 style="margin:0 0 8px;">Join the Waitlist &middot; Pro is $5/mo</h2>
+    <p style="margin:0 0 14px;color:var(--muted,#8a97a6);">Get early access to all 205 devices and 3,690 exact configs. Cancel anytime. Benchmarks: 67.3&times; faster loading (33.78&nbsp;ms &rarr; 0.502&nbsp;ms), see the <a href="/brochure">verified 6-mode ablation matrix</a>.</p>
+    <form id="waitlistForm" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" onsubmit="return joinWaitlist(event)">
+      <input id="waitlistEmail" type="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1;min-width:220px;max-width:340px;padding:10px;border-radius:8px;border:1px solid var(--line,#26303c);background:transparent;color:inherit;" />
+      <button class="primary" type="submit">Join Waitlist</button>
+    </form>
+  </section>
   <footer>
     <div><strong>CINTER · WZV</strong> — COMPRESSION COOLING TECHNOLOGY · $5/MO ALL-DEVICE TIER</div>
     <div>200 DEVICES · 3,600+ EXACT CONFIGS · GOOGLE &amp; APPLE SIGN-IN · ZERO HEAT, PURE SIGNAL</div>
@@ -1314,11 +1337,27 @@ async function openQrPasskeyModal() {
   }, 1500);
 }
 
+
+async function joinWaitlist(e) {
+  e.preventDefault();
+  const em = document.getElementById('waitlistEmail').value.trim();
+  const fallback = () => { window.location.href = 'mailto:zvalos@gmail.com?subject=' + encodeURIComponent('Cinter Pro waitlist') + '&body=' + encodeURIComponent('Please add me to the Cinter Pro waitlist: ' + em); };
+  try {
+    const res = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, source: 'landing' }) });
+    if (res.ok) { e.target.innerHTML = '<p>You are on the list. Thanks!</p>'; return false; }
+    if (res.status === 400) { alert('Please enter a valid email address.'); return false; }
+    fallback();
+  } catch (err) { fallback(); }
+  return false;
+}
+
 async function startStripeCheckout() {
   const note = document.getElementById('stripeStatusNote');
   note.textContent = 'Creating Stripe Checkout session ($5.00/mo)...';
-  const res = await fetch('/api/billing/checkout', { method: 'POST' });
-  const d = await res.json();
+  let res, d;
+  try { res = await fetch('/api/billing/checkout', { method: 'POST' }); d = await res.json(); }
+  catch (err) { note.innerHTML = 'Checkout runs on the live app. <a href="#waitlist">Join the waitlist</a> for Pro access.'; return; }
+  if (!res.ok && res.status === 404) { note.innerHTML = 'Checkout runs on the live app. <a href="#waitlist">Join the waitlist</a> for Pro access.'; return; }
   if (!res.ok) {
     note.textContent = d.error || 'Checkout error.';
     return;
