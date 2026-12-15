@@ -28,9 +28,9 @@ def _age_seconds(ts: str | None) -> float | None:
 
 
 def _tail_lines(path: Path, count: int = 12) -> list[str]:
-    if not path.exists():
-        return []
     try:
+        if not path.exists():
+            return []
         size = path.stat().st_size
         if size <= 0:
             return []
@@ -53,7 +53,12 @@ def read_queen_hive_pulse(
     swarm_recent = list_swarm_history(cinter_db, limit=5)
     log_tail = _tail_lines(queen_log_path, count=10)
 
-    if not queen_db_path.exists():
+    try:
+        db_exists = queen_db_path.exists()
+    except OSError:
+        db_exists = False
+
+    if not db_exists:
         return {
             "online": False,
             "source": str(queen_db_path),
@@ -176,7 +181,12 @@ def list_queen_bees(
     queen_db_path: Path = DEFAULT_QUEEN_DB,
 ) -> dict[str, Any]:
     """List up to 60 live worker bees across 20 teams from Queen Bee's Ultra-Engine SQLite WAL."""
-    if not queen_db_path.exists():
+    try:
+        db_exists = queen_db_path.exists()
+    except OSError:
+        db_exists = False
+
+    if not db_exists:
         return {"total": 0, "bees": []}
     try:
         conn = sqlite3.connect(f"file:{queen_db_path}?mode=ro", uri=True, timeout=5.0)
